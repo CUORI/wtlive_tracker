@@ -1,0 +1,49 @@
+name: WT Live collection
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/collect.yml", "scripts/**", "config.json", "requirements.txt"]
+  workflow_dispatch:
+    inputs:
+      all_posts:
+        description: "Sample every known post now"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '7 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: wt-live-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -v
+      - name: Collect public counters
+        env:
+          ALL_POSTS: ${{ inputs.all_posts }}
+        run: |
+          if [ "$ALL_POSTS" = "true" ]; then
+            python scripts/collector.py --all
+          else
+            python scripts/collector.py
+          fi
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update WT Live metrics"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
