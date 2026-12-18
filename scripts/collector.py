@@ -1,0 +1,175 @@
+"""Collect public WT Live counters using a real Chromium browser; never infer missing counters."""
+import argparse, csv, json, re, time
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.parse import urljoin
+from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+CONFIG = json.loads((ROOT / "config.json").read_text())
+BASE = "https://live.warthunder.com"
+EAST = ZoneInfo("America/Detroit")
+NA = "NA"
+FIELDS = ["timestamp_utc","timestamp_est","time_precision","post_id","title","views","likes","downloads","comments","status"]
+ACCOUNT_FIELDS = ["timestamp_utc","timestamp_est","time_precision","subscribers","reputation","posts","comments","discovered_posts","status"]
+
+def stamp():
+    d = datetime.now(timezone.utc)
+    return d.isoformat(timespec="seconds"), d.astimezone(EAST).isoformat(timespec="seconds")
+
+def append(path, fields, row):
+    new = not path.exists() or not path.stat().st_size
+    with path.open("a",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=fields)
+        if new: w.writeheader()
+        w.writerow({k:row.get(k,NA) for k in fields})
+
+def rows(path):
+    if not path.exists(): return []
+    with path.open(encoding="utf-8",newline="") as f: return list(csv.DictReader(f))
+
+def val(pattern,s):
+    m=re.search(pattern,s,re.I|re.M)
+    return int(re.sub(r"[,\s]","",m[1])) if m else NA
+
+NUM=r"([0-9][0-9,]*)"
+def account(text):
+    return {"subscribers": val(NUM+r"\s*subscribers\b",text),
+            "reputation": val(r"Reputation:\s*"+NUM,text),
+            "posts":val(NUM+r"\s*posts\b",text),
+            "comments":val(NUM+r"\s*comments\b",text)}
+
+def parse_post(text):
+    # Restrict extraction to modal text. Adjacent feed cards display icons, not the
+    # explicit Like/Download/Views row. A complete anchor row is required.
+    m=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Download[^0-9]{0,35}"+NUM+r"\s*Share[^0-9]{0,35}Views[^0-9]{0,35}"+NUM,text,re.I)
+    if not m:
+        return {k:NA for k in ("views","likes","downloads","comments")}
+    c=re.search(r"^\s*"+NUM+r"\s+comments?\s*$",text[m.end():],re.I|re.M)
+    return {"likes":int(m[1].replace(",","")),"downloads":int(m[2].replace(",","")),
+            "views":int(m[3].replace(",","")),"comments":int(c[1].replace(",","")) if c else (0 if re.search(r"\bno comments\b",text[m.end():],re.I) else NA)}
+
+def close_cookie(page):
+    try:
+        b=page.get_by_text("Deny",exact=True)
+        if b.count() and b.first.is_visible(): b.first.click(timeout=2000)
+    except PWTimeout: pass
+
+def stop_if_blocked(page,response):
+    if response and response.status in (403,429,503):
+        raise RuntimeError(f"site_status_{response.status}")
+    t=page.title().lower()
+    if any(word in t for word in ("just a moment","access denied","captcha","verify you are human")):
+        raise RuntimeError("verification_or_access_denied")
+
+def discover(page):
+    response=page.goto(CONFIG["profile_url"],wait_until="domcontentloaded",timeout=45000)
+    stop_if_blocked(page,response)
+    page.get_by_text("subscribers",exact=False).first.wait_for(timeout=20000)
+    close_cookie(page)
+    a=account(page.locator("body").inner_text())
+    if a["subscribers"] == NA or a["reputation"] == NA: raise RuntimeError("profile_counters_missing")
+    # Public all-time filter, if present; no login or access-control bypass.
+    select=page.locator("select#feedPeriodSelection")
+    if select.count():
+        try: select.select_option(label="all the time")
+        except Exception: pass
+    found={}
+    stable=0
+    for _ in range(20):
+        links=page.locator("a[href*='/post/']").evaluate_all("""els => els.map(a=>{
+          let card=a.closest('[id^="lang_group_"]') || a.closest('[class*="lang_group_"]');
+          return {href:a.getAttribute('href'),text:card?.innerText||'',own:!!card?.querySelector('a[href*="/user/43465057/"]')};
+        })""")
+        before=len(found)
+        for link in links:
+            m=re.search(r"/post/(\d+)",link["href"] or "")
+            if m and link["own"]:
+                found[m[1]]=CONFIG["aliases"].get(m[1],f"WT Live #{m[1]}")
+        if len(found)==before: stable+=1
+        else: stable=0
+        if stable>=3: break
+        page.mouse.wheel(0,3000)
+        page.wait_for_timeout(1200)
+    return a,found
+
+def collect_post(page,post_id):
+    response=page.goto(f"{BASE}/post/{post_id}/en/",wait_until="domcontentloaded",timeout=45000)
+    stop_if_blocked(page,response)
+    close_cookie(page)
+    # Wait for visible counters to populate; confirm target author from page title.
+    if CONFIG["author"].lower() not in page.title().lower():
+        raise RuntimeError("post_author_unverified")
+    result={}
+    for _ in range(12):
+        body=page.locator("body").inner_text(timeout=10000)
+        result=parse_post(body)
+        if all(v!=NA for v in result.values()) and any(result[k]>0 for k in ("views","likes","downloads","comments")): break
+        page.wait_for_timeout(1000)
+    if not any(isinstance(v,int) and v>0 for v in result.values()):
+        # An entirely zero row can be a JS placeholder; conservatively flag it.
+        return {k:NA for k in ("views","likes","downloads","comments")}
+    return result
+
+def run():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--all",action="store_true",help="sample all known posts now")
+    args=parser.parse_args()
+    DATA.mkdir(exist_ok=True)
+    known_path=DATA/"posts.json"
+    known=json.loads(known_path.read_text()) if known_path.exists() else {}
+    known.update(CONFIG["aliases"])
+    previous=rows(DATA/"post_metrics.csv")
+    last={}
+    for r in previous:
+        if r["status"] in ("verified","partial") and r["time_precision"]=="second":
+            try: last[r["post_id"]]=datetime.fromisoformat(r["timestamp_utc"])
+            except ValueError: pass
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        context=browser.new_context(locale="en-US",timezone_id="America/Detroit",viewport={"width":1360,"height":940})
+        page=context.new_page()
+        a={}; discovered={}; status="verified"
+        try:
+            a,discovered=discover(page)
+            known.update(discovered)
+            if not isinstance(a["posts"],int) or len(known)<a["posts"]: status="discovery_incomplete"
+        except Exception as e:
+            status=f"error:{str(e)[:140]}"
+            print(f"profile: {status}")
+        t,et=stamp()
+        append(DATA/"account_metrics.csv",ACCOUNT_FIELDS,dict(a,timestamp_utc=t,timestamp_est=et,time_precision="second",discovered_posts=len(discovered),status=status))
+        known_path.write_text(json.dumps(known,ensure_ascii=False,indent=2)+"\n")
+        blocked=any(x in status for x in ("site_status_","verification_or_access_denied"))
+        if not blocked:
+            now=datetime.now(timezone.utc)
+            ids=sorted(known,key=lambda x:(x not in CONFIG["hourly_post_ids"],-int(x)))
+            for pid in ids[:CONFIG["max_posts_per_run"]]:
+                if not args.all and pid not in CONFIG["hourly_post_ids"] and pid in last and now-last[pid]<timedelta(hours=CONFIG["legacy_interval_hours"]): continue
+                v={}; st="verified"
+                try:
+                    v=collect_post(page,pid)
+                    if any(x==NA for x in v.values()): st="partial" if any(x!=NA for x in v.values()) else "unverified"
+                except Exception as e:
+                    st=f"error:{str(e)[:140]}"
+                t,et=stamp()
+                append(DATA/"post_metrics.csv",FIELDS,dict(v,timestamp_utc=t,timestamp_est=et,post_id=pid,title=known[pid],time_precision="second",status=st))
+                print(pid,st,v)
+                if any(x in st for x in ("site_status_","verification_or_access_denied")): break
+                time.sleep(CONFIG["request_spacing_seconds"])
+        browser.close()
+    # Always publish data, including failures, without replacing valid historical observations.
+    post_rows=rows(DATA/"post_metrics.csv"); account_rows=rows(DATA/"account_metrics.csv")
+    latest={}
+    for r in post_rows:
+        if r["status"] in ("verified","partial"):
+            latest[r["post_id"]]=r
+    result={"generated_at":stamp()[0],"posts":known,"latest":latest,"history":post_rows,"accounts":account_rows}
+    (DATA/"latest.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+    (ROOT/"docs"/"latest.json").write_text(json.dumps(result,ensure_ascii=False)+"\n")
+    if not any(r["status"]=="verified" for r in post_rows[-len(known):]) and status.startswith("error"):
+        print("Warning: check current run logs; no verified current data may have been collected.")
+
+if __name__=="__main__": run()

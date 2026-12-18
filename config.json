@@ -1,0 +1,9 @@
+{
+  "profile_url": "https://live.warthunder.com/user/43465057/",
+  "author": "CUoRI",
+  "hourly_post_ids": ["1199941"],
+  "aliases": {"1199941": "BTR-90 · Asuka Langley"},
+  "legacy_interval_hours": 24,
+  "request_spacing_seconds": 3,
+  "max_posts_per_run": 60
+}
