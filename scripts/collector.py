@@ -46,7 +46,13 @@ def parse_post(text):
     # explicit Like/Download/Views row. A complete anchor row is required.
     m=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Download[^0-9]{0,35}"+NUM+r"\s*Share[^0-9]{0,35}Views[^0-9]{0,35}"+NUM,text,re.I)
     if not m:
-        return {k:NA for k in ("views","likes","downloads","comments")}
+        # Non-downloadable posts (images/videos) can have a Like/Share/Views
+        # row without Download. Preserve unavailable downloads as NA.
+        alt=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Share[^0-9]{0,35}Views[^0-9]{0,35}"+NUM,text,re.I)
+        if not alt: return {k:NA for k in ("views","likes","downloads","comments")}
+        after=text[alt.end():]
+        c=re.search(r"^\s*"+NUM+r"\s+comments?\s*$",after,re.I|re.M)
+        return {"likes":int(alt[1].replace(",","")),"views":int(alt[2].replace(",","")),"downloads":NA,"comments":int(c[1].replace(",","")) if c else (0 if re.search(r"\bno comments\b",after,re.I) else NA)}
     c=re.search(r"^\s*"+NUM+r"\s+comments?\s*$",text[m.end():],re.I|re.M)
     return {"likes":int(m[1].replace(",","")),"downloads":int(m[2].replace(",","")),
             "views":int(m[3].replace(",","")),"comments":int(c[1].replace(",","")) if c else (0 if re.search(r"\bno comments\b",text[m.end():],re.I) else NA)}
@@ -79,20 +85,24 @@ def discover(page):
     found={}
     stable=0
     for _ in range(20):
-        links=page.locator("a[href*='/post/']").evaluate_all("""els => els.map(a=>{
-          let card=a.closest('[id^="lang_group_"]') || a.closest('[class*="lang_group_"]');
-          return {href:a.getAttribute('href'),text:card?.innerText||'',own:!!card?.querySelector('a[href*="/user/43465057/"]')};
+        # The card's own lang_group identifier is authoritative; description
+        # links can reference unrelated skins and must never seed the catalog.
+        cards=page.locator('[id^="lang_group_"], [class*="lang_group_"]').evaluate_all("""els => els.map(card=>{
+          let key=(card.id||'')+' '+(typeof card.className==='string'?card.className:'');
+          let m=key.match(/lang_group_(\\d+)/);
+          let own=Array.from(card.querySelectorAll('a[href*="/user/43465057"]')).some(a=>a.textContent.trim().toLowerCase()==='cuori');
+          return {id:m?.[1],own};
         })""")
         before=len(found)
-        for link in links:
-            m=re.search(r"/post/(\d+)",link["href"] or "")
-            if m and link["own"]:
-                found[m[1]]=CONFIG["aliases"].get(m[1],f"WT Live #{m[1]}")
+        for card in cards:
+            pid=card["id"]
+            if pid and card["own"] and pid not in CONFIG.get("excluded_post_ids",[]):
+                found[pid]=CONFIG["aliases"].get(pid,f"WT Live #{pid}")
         if len(found)==before: stable+=1
         else: stable=0
-        if stable>=3: break
+        if stable>=5: break
         page.mouse.wheel(0,3000)
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1800)
     return a,found
 
 def collect_post(page,post_id):
@@ -121,10 +131,11 @@ def run():
     known_path=DATA/"posts.json"
     known=json.loads(known_path.read_text()) if known_path.exists() else {}
     known.update(CONFIG["aliases"])
+    for pid in CONFIG.get("excluded_post_ids",[]): known.pop(pid,None)
     previous=rows(DATA/"post_metrics.csv")
     last={}
     for r in previous:
-        if r["status"] in ("verified","partial") and r["time_precision"]=="second":
+        if r["status"] == "verified" and r["time_precision"]=="second":
             try: last[r["post_id"]]=datetime.fromisoformat(r["timestamp_utc"])
             except ValueError: pass
     with sync_playwright() as p:
