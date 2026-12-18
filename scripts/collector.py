@@ -105,7 +105,52 @@ def discover(page):
         page.wait_for_timeout(1800)
     return a,found
 
-def collect_post(page,post_id):
+def collect_metadata(page, post_id):
+    """Read only the matching public post modal; avoid unrelated feed cards."""
+    modal = page.locator(f'.wrapper[lang_group="{post_id}"]')
+    try:
+        modal.locator('.post_content .description').first.wait_for(timeout=10000)
+        m = modal.evaluate("""e => {
+          const desc=e.querySelector('.post_content .description');
+          const date=e.querySelector('.title_wrapper .date');
+          const author=e.querySelector('.title_wrapper .nickname');
+          const img=e.querySelector('.post_content > .image img, .post_content .images_slider .slides img');
+          return {author:author?.textContent.trim(), unix:date?.getAttribute('unix'),
+            published_label:date?.textContent.trim(), cover:img?.src,
+            post_type:e.classList.contains('image')?'image':e.classList.contains('camouflage')?'camouflage':null,
+            tags:Array.from(desc?.querySelectorAll('a.WTL-Embed-Hashtag')||[]).map(x=>x.textContent.trim()),
+            description:desc?.innerText||''};
+        }""")
+    except Exception:
+        return {}
+    if not m or (m.get("author") or "").casefold() != CONFIG["author"].casefold():
+        return {}
+    out = {k:m[k] for k in ("cover","post_type","published_label") if m.get(k)}
+    try:
+        ts=datetime.fromtimestamp(int(m["unix"]),timezone.utc)
+        if 2012<=ts.year<=datetime.now(timezone.utc).year:
+            out["published_at"]=ts.isoformat()
+            out["published_date"]=ts.astimezone(EAST).date().isoformat()
+    except (ValueError, TypeError, KeyError, OverflowError, OSError): pass
+    out["tags"] = list(dict.fromkeys(m.get("tags",[])))
+    # New posts: derive a display label from the author's explicit wording,
+    # keeping manually reviewed catalog labels authoritative.
+    desc=m.get("description","")
+    char=re.search(r"(?:The characters? (?:is|are)|This skin features)\s+(.+?)(?:\s*,?\s+from\b|\n)",desc,re.I)
+    veh=re.search(r"(?:Compatible with|(?:The skin|The camouflage|This(?: skin)?) could be used on)\s+(?:the\s+)?([^\n]+)",desc,re.I)
+    source=re.search(r"(?:from (?:video game|manga|anime)\s+)([^\n.]+)",desc,re.I)
+    if char: out["character_en"]=char[1].strip(" ,.")
+    if veh:
+        v=re.split(r",?\s+I hope\b|,\s+include:|,\s*including",veh[1],flags=re.I)[0].strip(" .,:")
+        if v and not v.lower().startswith("the following"): out["vehicle"]=v
+    if source: out["franchise"]=source[1].strip(" ,.")
+    if "character_en" in out and "vehicle" in out:
+        out["title"]=out["vehicle"]+" · "+out["character_en"]
+    if re.search(r"commissioned by|as request by|约稿|委托",desc,re.I): out["commission"]="约稿"
+    out["metadata_checked_at"]=stamp()[0]
+    return out
+
+def collect_post(page,post_id,metadata=None):
     response=page.goto(f"{BASE}/post/{post_id}/en/",wait_until="domcontentloaded",timeout=45000)
     stop_if_blocked(page,response)
     close_cookie(page)
@@ -118,6 +163,8 @@ def collect_post(page,post_id):
         result=parse_post(body)
         if all(v!=NA for v in result.values()) and any(result[k]>0 for k in ("views","likes","downloads","comments")): break
         page.wait_for_timeout(1000)
+    if metadata is not None:
+        metadata.update(collect_metadata(page,post_id))
     if not any(isinstance(v,int) and v>0 for v in result.values()):
         # An entirely zero row can be a JS placeholder; conservatively flag it.
         return {k:NA for k in ("views","likes","downloads","comments")}
@@ -131,6 +178,16 @@ def run():
     known_path=DATA/"posts.json"
     known=json.loads(known_path.read_text()) if known_path.exists() else {}
     known.update(CONFIG["aliases"])
+    catalog_path=ROOT/"catalog.json"
+    catalog=json.loads(catalog_path.read_text()) if catalog_path.exists() else {}
+    meta_path=DATA/"metadata.json"
+    metadata=json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    for pid,m in catalog.items():
+        known[pid]=m["title"]
+        metadata[pid]={**m,**metadata.get(pid,{})}
+        # Keep curated labels and classification; exact timestamps from the modal take precedence.
+        for k in ("title","vehicle","character","character_en","franchise","branch","nation","commission"):
+            if m.get(k): metadata[pid][k]=m[k]
     for pid in CONFIG.get("excluded_post_ids",[]): known.pop(pid,None)
     previous=rows(DATA/"post_metrics.csv")
     last={}
@@ -145,7 +202,7 @@ def run():
         a={}; discovered={}; status="verified"
         try:
             a,discovered=discover(page)
-            known.update(discovered)
+            for pid,title in discovered.items(): known.setdefault(pid,title)
             if not isinstance(a["posts"],int) or len(known)<a["posts"]: status="discovery_incomplete"
         except Exception as e:
             status=f"error:{str(e)[:140]}"
@@ -158,10 +215,22 @@ def run():
             now=datetime.now(timezone.utc)
             ids=sorted(known,key=lambda x:(x not in CONFIG["hourly_post_ids"],-int(x)))
             for pid in ids[:CONFIG["max_posts_per_run"]]:
-                if not args.all and pid not in CONFIG["hourly_post_ids"] and pid in last and now-last[pid]<timedelta(hours=CONFIG["legacy_interval_hours"]): continue
+                m=metadata.get(pid,{})
+                needs_metadata=not m.get("metadata_checked_at") or not m.get("published_at")
+                recent=False
+                try: recent=timedelta(0)<=now-datetime.fromisoformat(m["published_at"])<timedelta(hours=72)
+                except (KeyError,ValueError,TypeError): pass
+                if not args.all and not needs_metadata and not recent and pid not in CONFIG["hourly_post_ids"] and pid in last and now-last[pid]<timedelta(hours=CONFIG["legacy_interval_hours"]): continue
                 v={}; st="verified"
                 try:
-                    v=collect_post(page,pid)
+                    observed={}
+                    v=collect_post(page,pid,observed)
+                    if observed:
+                        m=metadata.setdefault(pid,{})
+                        for k,value in observed.items():
+                            if k in ("title","vehicle","character_en","franchise","commission") and catalog.get(pid,{}).get(k): continue
+                            if value is not None: m[k]=value
+                        if m.get("title"): known[pid]=m["title"]
                     if any(x==NA for x in v.values()): st="partial" if any(x!=NA for x in v.values()) else "unverified"
                 except Exception as e:
                     st=f"error:{str(e)[:140]}"
@@ -171,13 +240,15 @@ def run():
                 if any(x in st for x in ("site_status_","verification_or_access_denied")): break
                 time.sleep(CONFIG["request_spacing_seconds"])
         browser.close()
+    meta_path.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n")
+    known_path.write_text(json.dumps(known,ensure_ascii=False,indent=2)+"\n")
     # Always publish data, including failures, without replacing valid historical observations.
     post_rows=rows(DATA/"post_metrics.csv"); account_rows=rows(DATA/"account_metrics.csv")
     latest={}
     for r in post_rows:
         if r["status"] in ("verified","partial"):
             latest[r["post_id"]]=r
-    result={"generated_at":stamp()[0],"posts":known,"latest":latest,"history":post_rows,"accounts":account_rows}
+    result={"generated_at":stamp()[0],"posts":known,"latest":latest,"history":post_rows,"accounts":account_rows,"metadata":metadata}
     (DATA/"latest.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     (ROOT/"docs"/"latest.json").write_text(json.dumps(result,ensure_ascii=False)+"\n")
     if not any(r["status"]=="verified" for r in post_rows[-len(known):]) and status.startswith("error"):
