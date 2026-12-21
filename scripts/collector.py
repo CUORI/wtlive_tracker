@@ -44,11 +44,11 @@ def account(text):
 def parse_post(text):
     # Restrict extraction to modal text. Adjacent feed cards display icons, not the
     # explicit Like/Download/Views row. A complete anchor row is required.
-    m=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Download[^0-9]{0,35}"+NUM+r"\s*Share[^0-9]{0,35}Views[^0-9]{0,35}"+NUM,text,re.I)
+    m=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Download[^0-9]{0,35}"+NUM+r"\s*(?:Share[^0-9]{0,35})?Views[^0-9]{0,35}"+NUM,text,re.I)
     if not m:
         # Non-downloadable posts (images/videos) can have a Like/Share/Views
         # row without Download. Preserve unavailable downloads as NA.
-        alt=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*Share[^0-9]{0,35}Views[^0-9]{0,35}"+NUM,text,re.I)
+        alt=re.search(r"\bLike[^0-9]{0,35}"+NUM+r"\s*(?:Share[^0-9]{0,35})?Views[^0-9]{0,35}"+NUM,text,re.I)
         if not alt: return {k:NA for k in ("views","likes","downloads","comments")}
         after=text[alt.end():]
         c=re.search(r"^\s*"+NUM+r"\s+comments?\s*$",after,re.I|re.M)
@@ -150,30 +150,88 @@ def collect_metadata(page, post_id):
     out["metadata_checked_at"]=stamp()[0]
     return out
 
+def is_blocked(error):
+    return any(x in str(error) for x in ("site_status_", "verification_or_access_denied"))
+
+def available(value):
+    return str(value).isdigit()
+
+def core_complete(row, meta):
+    keys = ["views", "likes"]
+    if meta.get("post_type") not in ("image", "video"):
+        keys.append("downloads")
+    return all(available(row.get(k)) for k in keys)
+
+def latest_snapshots(history, metadata):
+    latest = {}
+    for row in history:
+        if row["status"] not in ("verified", "partial"):
+            continue
+        pid = row["post_id"]
+        old = latest.get(pid)
+        if old is None or core_complete(row, metadata.get(pid, {})) or not core_complete(old, metadata.get(pid, {})):
+            latest[pid] = row
+    return latest
+
 def collect_post(page,post_id,metadata=None):
-    response=page.goto(f"{BASE}/post/{post_id}/en/",wait_until="domcontentloaded",timeout=45000)
-    stop_if_blocked(page,response)
-    close_cookie(page)
-    # Wait for visible counters to populate; confirm target author from page title.
-    if CONFIG["author"].lower() not in page.title().lower():
-        raise RuntimeError("post_author_unverified")
-    result={}
-    for _ in range(12):
-        body=page.locator("body").inner_text(timeout=10000)
-        result=parse_post(body)
-        if all(v!=NA for v in result.values()) and any(result[k]>0 for k in ("views","likes","downloads","comments")): break
-        page.wait_for_timeout(1000)
-    if metadata is not None:
-        metadata.update(collect_metadata(page,post_id))
-    if not any(isinstance(v,int) and v>0 for v in result.values()):
-        # An entirely zero row can be a JS placeholder; conservatively flag it.
-        return {k:NA for k in ("views","likes","downloads","comments")}
-    return result
+    result = {k:NA for k in ("views","likes","downloads","comments")}
+    for attempt in range(2):
+        try:
+            response=page.goto(f"{BASE}/post/{post_id}/en/",wait_until="domcontentloaded",timeout=45000)
+            stop_if_blocked(page,response)
+            close_cookie(page)
+            modal=page.locator(f'.wrapper[lang_group="{post_id}"]').first
+            modal.locator(".post_controls").wait_for(state="visible",timeout=20000)
+            author=modal.locator(".title_wrapper .nickname").first.inner_text(timeout=10000)
+            if author.strip().casefold() != CONFIG["author"].casefold():
+                raise RuntimeError("post_author_unverified")
+            post_classes=(modal.get_attribute("class") or "").split()
+            post_meta={"post_type":next((x for x in ("image","video","camouflage") if x in post_classes),None)}
+            for _ in range(12):
+                controls=modal.locator(".post_controls").inner_text(timeout=10000)
+                result=parse_post(controls)
+                # Comments may be outside the controls, but must still belong to this post modal.
+                if core_complete(result,post_meta):
+                    modal_result=parse_post(modal.inner_text(timeout=10000))
+                    if all(modal_result[k]==result[k] for k in ("views","likes","downloads")):
+                        result["comments"]=modal_result["comments"]
+                if core_complete(result,post_meta) and any(isinstance(v,int) and v>0 for v in result.values()):
+                    # Missing comments (and non-downloadable image posts) are not failures of the core counters.
+                    if metadata is not None:
+                        metadata.update(collect_metadata(page,post_id))
+                    return result
+                page.wait_for_timeout(1000)
+            print(f"{post_id}: counters absent on attempt {attempt+1}; control text={modal.locator('.post_controls').inner_text(timeout=3000)[:250]!r}")
+        except Exception as e:
+            if is_blocked(e) or "post_author_unverified" in str(e) or attempt==1:
+                raise
+            print(f"{post_id}: retry after {type(e).__name__}: {str(e)[:160]}")
+        if attempt==0:
+            page.wait_for_timeout(3000)
+    return result if any(isinstance(v,int) and v>0 for v in result.values()) else {k:NA for k in result}
+
+def scheduled_due(previous, now):
+    if not previous or not previous.get("generated_at"):
+        return True
+    try:
+        age = now - datetime.fromisoformat(previous["generated_at"])
+    except (ValueError, TypeError):
+        return True
+    health = previous.get("health", {})
+    minutes = 50 if health.get("status") in ("ok", "partial") else 25
+    return age >= timedelta(minutes=minutes)
 
 def run():
     parser=argparse.ArgumentParser()
     parser.add_argument("--all",action="store_true",help="sample all known posts now")
+    parser.add_argument("--scheduled",action="store_true",help="skip redundant scheduled attempts")
     args=parser.parse_args()
+    previous_path=DATA/"latest.json"
+    if args.scheduled and not args.all and previous_path.exists():
+        old=json.loads(previous_path.read_text())
+        if not scheduled_due(old, datetime.now(timezone.utc)):
+            print("Scheduled backup skipped: last run was recent.")
+            return 0
     DATA.mkdir(exist_ok=True)
     known_path=DATA/"posts.json"
     known=json.loads(known_path.read_text()) if known_path.exists() else {}
@@ -192,9 +250,10 @@ def run():
     previous=rows(DATA/"post_metrics.csv")
     last={}
     for r in previous:
-        if r["status"] == "verified" and r["time_precision"]=="second":
+        if r["status"] in ("verified","partial") and core_complete(r, metadata.get(r["post_id"], {})) and r["time_precision"]=="second":
             try: last[r["post_id"]]=datetime.fromisoformat(r["timestamp_utc"])
             except ValueError: pass
+    attempts=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         context=browser.new_context(locale="en-US",timezone_id="America/Detroit",viewport={"width":1360,"height":940})
@@ -203,14 +262,15 @@ def run():
         try:
             a,discovered=discover(page)
             for pid,title in discovered.items(): known.setdefault(pid,title)
-            if not isinstance(a["posts"],int) or len(known)<a["posts"]: status="discovery_incomplete"
+            if not isinstance(a["posts"],int) or len(discovered)<a["posts"]: status="discovery_incomplete"
+            elif any(v==NA for v in a.values()): status="partial"
         except Exception as e:
             status=f"error:{str(e)[:140]}"
             print(f"profile: {status}")
         t,et=stamp()
         append(DATA/"account_metrics.csv",ACCOUNT_FIELDS,dict(a,timestamp_utc=t,timestamp_est=et,time_precision="second",discovered_posts=len(discovered),status=status))
         known_path.write_text(json.dumps(known,ensure_ascii=False,indent=2)+"\n")
-        blocked=any(x in status for x in ("site_status_","verification_or_access_denied"))
+        blocked=is_blocked(status)
         if not blocked:
             now=datetime.now(timezone.utc)
             ids=sorted(known,key=lambda x:(x not in CONFIG["hourly_post_ids"],-int(x)))
@@ -236,22 +296,29 @@ def run():
                     st=f"error:{str(e)[:140]}"
                 t,et=stamp()
                 append(DATA/"post_metrics.csv",FIELDS,dict(v,timestamp_utc=t,timestamp_est=et,post_id=pid,title=known[pid],time_precision="second",status=st))
+                attempts.append((pid,st,v))
                 print(pid,st,v)
-                if any(x in st for x in ("site_status_","verification_or_access_denied")): break
+                if is_blocked(st): break
                 time.sleep(CONFIG["request_spacing_seconds"])
         browser.close()
     meta_path.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n")
     known_path.write_text(json.dumps(known,ensure_ascii=False,indent=2)+"\n")
     # Always publish data, including failures, without replacing valid historical observations.
     post_rows=rows(DATA/"post_metrics.csv"); account_rows=rows(DATA/"account_metrics.csv")
-    latest={}
-    for r in post_rows:
-        if r["status"] in ("verified","partial"):
-            latest[r["post_id"]]=r
-    result={"generated_at":stamp()[0],"posts":known,"latest":latest,"history":post_rows,"accounts":account_rows,"metadata":metadata}
+    latest=latest_snapshots(post_rows, metadata)
+    core_failures=[pid for pid,st,v in attempts if not core_complete(v,metadata.get(pid,{}))]
+    account_core=all(available(a.get(k)) for k in ("subscribers","reputation","posts"))
+    failed=not account_core or not attempts or bool(core_failures) or status.startswith("error") or status=="discovery_incomplete"
+    partial=status=="partial" or any(st=="partial" for _,st,_ in attempts)
+    health={"status":"degraded" if failed else "partial" if partial else "ok",
+            "account_status":status,"attempted":len(attempts),
+            "core_success":len(attempts)-len(core_failures),"failed_post_ids":core_failures,
+            "partial_post_ids":[pid for pid,st,_ in attempts if st=="partial"],
+            "last_valid_post_at":max((r["timestamp_utc"] for pid,r in latest.items() if core_complete(r,metadata.get(pid,{}))),default=None)}
+    result={"generated_at":stamp()[0],"posts":known,"latest":latest,"history":post_rows,"accounts":account_rows,"metadata":metadata,"health":health}
     (DATA/"latest.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     (ROOT/"docs"/"latest.json").write_text(json.dumps(result,ensure_ascii=False)+"\n")
-    if not any(r["status"]=="verified" for r in post_rows[-len(known):]) and status.startswith("error"):
-        print("Warning: check current run logs; no verified current data may have been collected.")
+    print("Run health:",json.dumps(health))
+    return 1 if failed else 0
 
-if __name__=="__main__": run()
+if __name__=="__main__": raise SystemExit(run())

@@ -2,7 +2,7 @@ name: WT Live collection
 on:
   push:
     branches: [main]
-    paths: [".github/workflows/collect.yml", "scripts/**", "config.json", "requirements.txt"]
+    paths: [".github/workflows/collect.yml", "scripts/**", "config.json", "requirements.txt", "tests/**"]
   workflow_dispatch:
     inputs:
       all_posts:
@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '7 * * * *'
+    - cron: '17,47 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -33,15 +33,19 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests -v
       - name: Collect public counters
+        id: collect
         env:
           ALL_POSTS: ${{ inputs.all_posts }}
         run: |
           if [ "$ALL_POSTS" = "true" ]; then
             python scripts/collector.py --all
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/collector.py --scheduled
           else
             python scripts/collector.py
           fi
       - name: Commit data
+        if: ${{ success() || steps.collect.outcome == 'failure' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,3 +55,4 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+
