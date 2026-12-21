@@ -18,3 +18,4 @@ timestamp_utc,timestamp_est,time_precision,subscribers,reputation,posts,comments
 2026-12-21T01:08:35+00:00,2026-12-20T20:08:35-05:00,second,569,2657,27,45,27,verified
 2026-12-21T08:45:34+00:00,2026-12-21T03:45:34-05:00,second,569,2658,27,45,27,verified
 2026-12-21T18:51:16+00:00,2026-12-21T13:51:16-05:00,second,569,2659,27,NA,27,verified
+2026-12-21T19:42:19+00:00,2026-12-21T14:42:19-05:00,second,569,2659,27,NA,27,partial
