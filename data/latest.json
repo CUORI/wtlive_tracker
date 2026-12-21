@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T08:46:09+00:00",
+  "generated_at": "2026-12-21T18:52:02+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -2155,6 +2155,42 @@
       "downloads": "722",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-21T18:51:28+00:00",
+      "timestamp_est": "2026-12-21T13:51:28-05:00",
+      "time_precision": "second",
+      "post_id": "1199941",
+      "title": "BTR-90 · 明日香",
+      "views": "NA",
+      "likes": "NA",
+      "downloads": "NA",
+      "comments": "NA",
+      "status": "unverified"
+    },
+    {
+      "timestamp_utc": "2026-12-21T18:51:44+00:00",
+      "timestamp_est": "2026-12-21T13:51:44-05:00",
+      "time_precision": "second",
+      "post_id": "1179207",
+      "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
+      "views": "NA",
+      "likes": "NA",
+      "downloads": "NA",
+      "comments": "NA",
+      "status": "unverified"
+    },
+    {
+      "timestamp_utc": "2026-12-21T18:51:59+00:00",
+      "timestamp_est": "2026-12-21T13:51:59-05:00",
+      "time_precision": "second",
+      "post_id": "1168159",
+      "title": "Spitfire Mk IXc · 可畏",
+      "views": "NA",
+      "likes": "NA",
+      "downloads": "NA",
+      "comments": "NA",
+      "status": "unverified"
     }
   ],
   "accounts": [
@@ -2353,6 +2389,17 @@
       "reputation": "2658",
       "posts": "27",
       "comments": "45",
+      "discovered_posts": "27",
+      "status": "verified"
+    },
+    {
+      "timestamp_utc": "2026-12-21T18:51:16+00:00",
+      "timestamp_est": "2026-12-21T13:51:16-05:00",
+      "time_precision": "second",
+      "subscribers": "569",
+      "reputation": "2659",
+      "posts": "27",
+      "comments": "NA",
       "discovered_posts": "27",
       "status": "verified"
     }
@@ -2753,7 +2800,7 @@
         "#spitfire",
         "#spitfiremkix"
       ],
-      "metadata_checked_at": "2026-12-21T08:46:06+00:00"
+      "metadata_checked_at": "2026-12-21T18:51:59+00:00"
     },
     "1168724": {
       "title": "ZTZ-96B · 目白阿尔丹",
@@ -2889,7 +2936,7 @@
         "#t80bvm",
         "#bangdream"
       ],
-      "metadata_checked_at": "2026-12-21T08:45:51+00:00"
+      "metadata_checked_at": "2026-12-21T18:51:44+00:00"
     },
     "1179899": {
       "title": "Jean Bart · 三鹰朝 / 夜",
@@ -3082,7 +3129,7 @@
         "#light_tank"
       ],
       "published_label": "18 December, 00:02",
-      "metadata_checked_at": "2026-12-21T08:45:36+00:00"
+      "metadata_checked_at": "2026-12-21T18:51:28+00:00"
     }
   }
 }
