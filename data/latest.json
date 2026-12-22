@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:56:43+00:00",
+  "generated_at": "2026-12-22T09:01:24+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -31,14 +31,14 @@
   },
   "latest": {
     "1199941": {
-      "timestamp_utc": "2026-12-22T01:55:14+00:00",
-      "timestamp_est": "2026-12-21T20:55:14-05:00",
+      "timestamp_utc": "2026-12-22T09:01:14+00:00",
+      "timestamp_est": "2026-12-22T04:01:14-05:00",
       "time_precision": "second",
       "post_id": "1199941",
       "title": "BTR-90 · 明日香",
-      "views": "495",
+      "views": "515",
       "likes": "57",
-      "downloads": "256",
+      "downloads": "269",
       "comments": "NA",
       "status": "partial"
     },
@@ -163,12 +163,12 @@
       "status": "partial"
     },
     "1168159": {
-      "timestamp_utc": "2026-12-21T08:46:06+00:00",
-      "timestamp_est": "2026-12-21T03:46:06-05:00",
+      "timestamp_utc": "2026-12-22T09:01:21+00:00",
+      "timestamp_est": "2026-12-22T04:01:21-05:00",
       "time_precision": "second",
       "post_id": "1168159",
       "title": "Spitfire Mk IXc · 可畏",
-      "views": "1056",
+      "views": "1061",
       "likes": "109",
       "downloads": "722",
       "comments": "NA",
@@ -319,15 +319,15 @@
       "status": "partial"
     },
     "1179207": {
-      "timestamp_utc": "2026-12-21T08:45:51+00:00",
-      "timestamp_est": "2026-12-21T03:45:51-05:00",
+      "timestamp_utc": "2026-12-22T09:01:18+00:00",
+      "timestamp_est": "2026-12-22T04:01:18-05:00",
       "time_precision": "second",
       "post_id": "1179207",
       "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
-      "views": "268",
+      "views": "271",
       "likes": "20",
       "downloads": "NA",
-      "comments": "2",
+      "comments": "NA",
       "status": "partial"
     },
     "1147396": {
@@ -2503,6 +2503,42 @@
       "downloads": "463",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T09:01:14+00:00",
+      "timestamp_est": "2026-12-22T04:01:14-05:00",
+      "time_precision": "second",
+      "post_id": "1199941",
+      "title": "BTR-90 · 明日香",
+      "views": "515",
+      "likes": "57",
+      "downloads": "269",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T09:01:18+00:00",
+      "timestamp_est": "2026-12-22T04:01:18-05:00",
+      "time_precision": "second",
+      "post_id": "1179207",
+      "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
+      "views": "271",
+      "likes": "20",
+      "downloads": "NA",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T09:01:21+00:00",
+      "timestamp_est": "2026-12-22T04:01:21-05:00",
+      "time_precision": "second",
+      "post_id": "1168159",
+      "title": "Spitfire Mk IXc · 可畏",
+      "views": "1061",
+      "likes": "109",
+      "downloads": "722",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -2732,6 +2768,17 @@
       "time_precision": "second",
       "subscribers": "569",
       "reputation": "2660",
+      "posts": "27",
+      "comments": "NA",
+      "discovered_posts": "27",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T09:01:13+00:00",
+      "timestamp_est": "2026-12-22T04:01:13-05:00",
+      "time_precision": "second",
+      "subscribers": "569",
+      "reputation": "2661",
       "posts": "27",
       "comments": "NA",
       "discovered_posts": "27",
@@ -3134,7 +3181,7 @@
         "#spitfire",
         "#spitfiremkix"
       ],
-      "metadata_checked_at": "2026-12-21T18:51:59+00:00"
+      "metadata_checked_at": "2026-12-22T09:01:21+00:00"
     },
     "1168724": {
       "title": "ZTZ-96B · 目白阿尔丹",
@@ -3270,7 +3317,7 @@
         "#t80bvm",
         "#bangdream"
       ],
-      "metadata_checked_at": "2026-12-21T18:51:44+00:00"
+      "metadata_checked_at": "2026-12-22T09:01:18+00:00"
     },
     "1179899": {
       "title": "Jean Bart · 三鹰朝 / 夜",
@@ -3463,42 +3510,20 @@
         "#light_tank"
       ],
       "published_label": "18 December, 00:02",
-      "metadata_checked_at": "2026-12-22T01:55:14+00:00"
+      "metadata_checked_at": "2026-12-22T09:01:14+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 25,
-    "core_success": 25,
+    "attempted": 3,
+    "core_success": 3,
     "failed_post_ids": [],
     "partial_post_ids": [
       "1199941",
-      "1193259",
-      "1192442",
-      "1191649",
-      "1184927",
-      "1182126",
-      "1179899",
-      "1177445",
-      "1172310",
-      "1170629",
-      "1168724",
-      "1166476",
-      "1165721",
-      "1165268",
-      "1165267",
-      "1164381",
-      "1163800",
-      "1163162",
-      "1162501",
-      "1161845",
-      "1160931",
-      "1159729",
-      "1157663",
-      "1147396",
-      "1146873"
+      "1179207",
+      "1168159"
     ],
-    "last_valid_post_at": "2026-12-22T01:56:40+00:00"
+    "last_valid_post_at": "2026-12-22T09:01:21+00:00"
   }
 }
