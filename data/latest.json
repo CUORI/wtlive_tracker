@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:42:24+00:00",
+  "generated_at": "2026-12-22T01:56:43+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -31,136 +31,136 @@
   },
   "latest": {
     "1199941": {
-      "timestamp_utc": "2026-12-21T19:42:20+00:00",
-      "timestamp_est": "2026-12-21T14:42:20-05:00",
+      "timestamp_utc": "2026-12-22T01:55:14+00:00",
+      "timestamp_est": "2026-12-21T20:55:14-05:00",
       "time_precision": "second",
       "post_id": "1199941",
       "title": "BTR-90 · 明日香",
-      "views": "489",
+      "views": "495",
       "likes": "57",
-      "downloads": "254",
+      "downloads": "256",
       "comments": "NA",
       "status": "partial"
     },
     "1193259": {
-      "timestamp_utc": "2026-12-20T21:28:37+00:00",
-      "timestamp_est": "2026-12-20T16:28:37-05:00",
+      "timestamp_utc": "2026-12-22T01:55:18+00:00",
+      "timestamp_est": "2026-12-21T20:55:18-05:00",
       "time_precision": "second",
       "post_id": "1193259",
       "title": "F-14 · 机伶金花",
-      "views": "743",
+      "views": "754",
       "likes": "69",
-      "downloads": "275",
-      "comments": "7",
-      "status": "verified"
+      "downloads": "277",
+      "comments": "NA",
+      "status": "partial"
     },
     "1192442": {
-      "timestamp_utc": "2026-12-20T21:28:41+00:00",
-      "timestamp_est": "2026-12-20T16:28:41-05:00",
+      "timestamp_utc": "2026-12-22T01:55:22+00:00",
+      "timestamp_est": "2026-12-21T20:55:22-05:00",
       "time_precision": "second",
       "post_id": "1192442",
       "title": "Leclerc S2/SXXI/AZUR · 玛奇玛",
-      "views": "966",
+      "views": "974",
       "likes": "78",
-      "downloads": "330",
-      "comments": "3",
-      "status": "verified"
+      "downloads": "333",
+      "comments": "NA",
+      "status": "partial"
     },
     "1191649": {
-      "timestamp_utc": "2026-12-20T21:28:45+00:00",
-      "timestamp_est": "2026-12-20T16:28:45-05:00",
+      "timestamp_utc": "2026-12-22T01:55:26+00:00",
+      "timestamp_est": "2026-12-21T20:55:26-05:00",
       "time_precision": "second",
       "post_id": "1191649",
       "title": "Leclerc S2/SXXI/AZUR · 田山",
-      "views": "1948",
+      "views": "1954",
       "likes": "141",
-      "downloads": "543",
-      "comments": "4",
-      "status": "verified"
+      "downloads": "546",
+      "comments": "NA",
+      "status": "partial"
     },
     "1184927": {
-      "timestamp_utc": "2026-12-20T21:28:50+00:00",
-      "timestamp_est": "2026-12-20T16:28:50-05:00",
+      "timestamp_utc": "2026-12-22T01:55:29+00:00",
+      "timestamp_est": "2026-12-21T20:55:29-05:00",
       "time_precision": "second",
       "post_id": "1184927",
       "title": "T-90A / T-90S · 二阶堂希罗",
-      "views": "1274",
+      "views": "1284",
       "likes": "80",
-      "downloads": "723",
-      "comments": "4",
-      "status": "verified"
+      "downloads": "728",
+      "comments": "NA",
+      "status": "partial"
     },
     "1182126": {
-      "timestamp_utc": "2026-12-20T21:28:54+00:00",
-      "timestamp_est": "2026-12-20T16:28:54-05:00",
+      "timestamp_utc": "2026-12-22T01:55:33+00:00",
+      "timestamp_est": "2026-12-21T20:55:33-05:00",
       "time_precision": "second",
       "post_id": "1182126",
       "title": "MiG-29M · 明星日鞠",
-      "views": "1148",
+      "views": "1159",
       "likes": "91",
-      "downloads": "671",
-      "comments": "3",
-      "status": "verified"
+      "downloads": "677",
+      "comments": "NA",
+      "status": "partial"
     },
     "1179899": {
-      "timestamp_utc": "2026-12-20T21:28:59+00:00",
-      "timestamp_est": "2026-12-20T16:28:59-05:00",
+      "timestamp_utc": "2026-12-22T01:55:36+00:00",
+      "timestamp_est": "2026-12-21T20:55:36-05:00",
       "time_precision": "second",
       "post_id": "1179899",
       "title": "Jean Bart · 三鹰朝 / 夜",
-      "views": "297",
+      "views": "302",
       "likes": "29",
       "downloads": "42",
-      "comments": "2",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1177445": {
-      "timestamp_utc": "2026-12-20T21:29:18+00:00",
-      "timestamp_est": "2026-12-20T16:29:18-05:00",
+      "timestamp_utc": "2026-12-22T01:55:40+00:00",
+      "timestamp_est": "2026-12-21T20:55:40-05:00",
       "time_precision": "second",
       "post_id": "1177445",
       "title": "T-90M / T-80BVM · 三角初华 / 纯田真奈",
-      "views": "1205",
+      "views": "1213",
       "likes": "82",
       "downloads": "428",
-      "comments": "4",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1172310": {
-      "timestamp_utc": "2026-12-20T21:29:23+00:00",
-      "timestamp_est": "2026-12-20T16:29:23-05:00",
+      "timestamp_utc": "2026-12-22T01:55:43+00:00",
+      "timestamp_est": "2026-12-21T20:55:43-05:00",
       "time_precision": "second",
       "post_id": "1172310",
       "title": "MiG-21 · 青云天空",
-      "views": "1493",
+      "views": "1519",
       "likes": "116",
-      "downloads": "793",
-      "comments": "12",
-      "status": "verified"
+      "downloads": "799",
+      "comments": "NA",
+      "status": "partial"
     },
     "1170629": {
-      "timestamp_utc": "2026-12-20T21:29:27+00:00",
-      "timestamp_est": "2026-12-20T16:29:27-05:00",
+      "timestamp_utc": "2026-12-22T01:55:47+00:00",
+      "timestamp_est": "2026-12-21T20:55:47-05:00",
       "time_precision": "second",
       "post_id": "1170629",
       "title": "F-2A / F-2A ADTW · 信浓",
-      "views": "1727",
-      "likes": "142",
-      "downloads": "1045",
-      "comments": "12",
-      "status": "verified"
+      "views": "1737",
+      "likes": "143",
+      "downloads": "1048",
+      "comments": "NA",
+      "status": "partial"
     },
     "1168724": {
-      "timestamp_utc": "2026-12-20T21:29:31+00:00",
-      "timestamp_est": "2026-12-20T16:29:31-05:00",
+      "timestamp_utc": "2026-12-22T01:55:50+00:00",
+      "timestamp_est": "2026-12-21T20:55:50-05:00",
       "time_precision": "second",
       "post_id": "1168724",
       "title": "ZTZ-96B · 目白阿尔丹",
-      "views": "1404",
+      "views": "1413",
       "likes": "112",
       "downloads": "797",
-      "comments": "10",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1168159": {
       "timestamp_utc": "2026-12-21T08:46:06+00:00",
@@ -175,148 +175,148 @@
       "status": "partial"
     },
     "1166476": {
-      "timestamp_utc": "2026-12-20T21:29:51+00:00",
-      "timestamp_est": "2026-12-20T16:29:51-05:00",
+      "timestamp_utc": "2026-12-22T01:55:54+00:00",
+      "timestamp_est": "2026-12-21T20:55:54-05:00",
       "time_precision": "second",
       "post_id": "1166476",
       "title": "TIS-MA · 调月莉音",
-      "views": "539",
+      "views": "543",
       "likes": "89",
-      "downloads": "172",
-      "comments": "2",
-      "status": "verified"
+      "downloads": "173",
+      "comments": "NA",
+      "status": "partial"
     },
     "1165721": {
-      "timestamp_utc": "2026-12-20T21:29:56+00:00",
-      "timestamp_est": "2026-12-20T16:29:56-05:00",
+      "timestamp_utc": "2026-12-22T01:55:57+00:00",
+      "timestamp_est": "2026-12-21T20:55:57-05:00",
       "time_precision": "second",
       "post_id": "1165721",
       "title": "Tosa · 土佐",
-      "views": "927",
+      "views": "938",
       "likes": "101",
-      "downloads": "394",
-      "comments": "14",
-      "status": "verified"
+      "downloads": "397",
+      "comments": "NA",
+      "status": "partial"
     },
     "1165268": {
-      "timestamp_utc": "2026-12-20T21:30:00+00:00",
-      "timestamp_est": "2026-12-20T16:30:00-05:00",
+      "timestamp_utc": "2026-12-22T01:56:01+00:00",
+      "timestamp_est": "2026-12-21T20:56:01-05:00",
       "time_precision": "second",
       "post_id": "1165268",
       "title": "CM34 · 卜卜",
-      "views": "1039",
+      "views": "1041",
       "likes": "87",
       "downloads": "803",
-      "comments": "5",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1165267": {
-      "timestamp_utc": "2026-12-20T21:30:04+00:00",
-      "timestamp_est": "2026-12-20T16:30:04-05:00",
+      "timestamp_utc": "2026-12-22T01:56:04+00:00",
+      "timestamp_est": "2026-12-21T20:56:04-05:00",
       "time_precision": "second",
       "post_id": "1165267",
       "title": "VT-5 · 卜卜",
-      "views": "907",
+      "views": "911",
       "likes": "82",
       "downloads": "557",
-      "comments": "3",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1164381": {
-      "timestamp_utc": "2026-12-20T21:30:09+00:00",
-      "timestamp_est": "2026-12-20T16:30:09-05:00",
+      "timestamp_utc": "2026-12-22T01:56:08+00:00",
+      "timestamp_est": "2026-12-21T20:56:08-05:00",
       "time_precision": "second",
       "post_id": "1164381",
       "title": "Merkava Mk.2D · 赤溟",
-      "views": "1784",
+      "views": "1795",
       "likes": "131",
-      "downloads": "747",
-      "comments": "10",
-      "status": "verified"
+      "downloads": "753",
+      "comments": "NA",
+      "status": "partial"
     },
     "1163800": {
-      "timestamp_utc": "2026-12-20T21:30:13+00:00",
-      "timestamp_est": "2026-12-20T16:30:13-05:00",
+      "timestamp_utc": "2026-12-22T01:56:11+00:00",
+      "timestamp_est": "2026-12-21T20:56:11-05:00",
       "time_precision": "second",
       "post_id": "1163800",
       "title": "KPz-70 · 小栗帽",
-      "views": "1763",
-      "likes": "139",
-      "downloads": "1019",
-      "comments": "6",
-      "status": "verified"
+      "views": "1770",
+      "likes": "140",
+      "downloads": "1021",
+      "comments": "NA",
+      "status": "partial"
     },
     "1163162": {
-      "timestamp_utc": "2026-12-20T21:30:17+00:00",
-      "timestamp_est": "2026-12-20T16:30:17-05:00",
+      "timestamp_utc": "2026-12-22T01:56:15+00:00",
+      "timestamp_est": "2026-12-21T20:56:15-05:00",
       "time_precision": "second",
       "post_id": "1163162",
       "title": "Leclerc S2/SXXI/AZUR · 爱丽速子",
-      "views": "1726",
+      "views": "1733",
       "likes": "148",
-      "downloads": "658",
-      "comments": "12",
-      "status": "verified"
+      "downloads": "659",
+      "comments": "NA",
+      "status": "partial"
     },
     "1162501": {
-      "timestamp_utc": "2026-12-20T21:30:22+00:00",
-      "timestamp_est": "2026-12-20T16:30:22-05:00",
+      "timestamp_utc": "2026-12-22T01:56:18+00:00",
+      "timestamp_est": "2026-12-21T20:56:18-05:00",
       "time_precision": "second",
       "post_id": "1162501",
       "title": "EBRC Jaguar · 瑟瑞斯",
-      "views": "890",
+      "views": "894",
       "likes": "93",
       "downloads": "516",
-      "comments": "7",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1161845": {
-      "timestamp_utc": "2026-12-20T21:30:26+00:00",
-      "timestamp_est": "2026-12-20T16:30:26-05:00",
+      "timestamp_utc": "2026-12-22T01:56:22+00:00",
+      "timestamp_est": "2026-12-21T20:56:22-05:00",
       "time_precision": "second",
       "post_id": "1161845",
       "title": "TAM 2IP · 小栗帽",
-      "views": "1266",
+      "views": "1275",
       "likes": "108",
-      "downloads": "694",
-      "comments": "8",
-      "status": "verified"
+      "downloads": "698",
+      "comments": "NA",
+      "status": "partial"
     },
     "1160931": {
-      "timestamp_utc": "2026-12-20T21:30:31+00:00",
-      "timestamp_est": "2026-12-20T16:30:31-05:00",
+      "timestamp_utc": "2026-12-22T01:56:25+00:00",
+      "timestamp_est": "2026-12-21T20:56:25-05:00",
       "time_precision": "second",
       "post_id": "1160931",
       "title": "Challenger DS / Mk.2 · 茉莉安",
-      "views": "959",
+      "views": "966",
       "likes": "100",
-      "downloads": "414",
-      "comments": "12",
-      "status": "verified"
+      "downloads": "416",
+      "comments": "NA",
+      "status": "partial"
     },
     "1159729": {
-      "timestamp_utc": "2026-12-20T21:30:35+00:00",
-      "timestamp_est": "2026-12-20T16:30:35-05:00",
+      "timestamp_utc": "2026-12-22T01:56:29+00:00",
+      "timestamp_est": "2026-12-21T20:56:29-05:00",
       "time_precision": "second",
       "post_id": "1159729",
       "title": "Centauro RGO · 多旺达",
-      "views": "1494",
+      "views": "1502",
       "likes": "115",
       "downloads": "710",
-      "comments": "4",
-      "status": "verified"
+      "comments": "NA",
+      "status": "partial"
     },
     "1157663": {
-      "timestamp_utc": "2026-12-20T21:30:39+00:00",
-      "timestamp_est": "2026-12-20T16:30:39-05:00",
+      "timestamp_utc": "2026-12-22T01:56:33+00:00",
+      "timestamp_est": "2026-12-21T20:56:33-05:00",
       "time_precision": "second",
       "post_id": "1157663",
       "title": "Leopard 2A4 · 伊切尔",
-      "views": "2575",
+      "views": "2583",
       "likes": "120",
-      "downloads": "1399",
-      "comments": "2",
-      "status": "verified"
+      "downloads": "1401",
+      "comments": "NA",
+      "status": "partial"
     },
     "1179207": {
       "timestamp_utc": "2026-12-21T08:45:51+00:00",
@@ -331,28 +331,28 @@
       "status": "partial"
     },
     "1147396": {
-      "timestamp_utc": "2026-12-20T21:30:44+00:00",
-      "timestamp_est": "2026-12-20T16:30:44-05:00",
+      "timestamp_utc": "2026-12-22T01:56:36+00:00",
+      "timestamp_est": "2026-12-21T20:56:36-05:00",
       "time_precision": "second",
       "post_id": "1147396",
       "title": "RDF/LT · 创升",
-      "views": "2380",
+      "views": "2386",
       "likes": "121",
-      "downloads": "1295",
-      "comments": "5",
-      "status": "verified"
+      "downloads": "1298",
+      "comments": "NA",
+      "status": "partial"
     },
     "1146873": {
-      "timestamp_utc": "2026-12-20T21:30:48+00:00",
-      "timestamp_est": "2026-12-20T16:30:48-05:00",
+      "timestamp_utc": "2026-12-22T01:56:40+00:00",
+      "timestamp_est": "2026-12-21T20:56:40-05:00",
       "time_precision": "second",
       "post_id": "1146873",
       "title": "Su-27 / J-11 · 凯茜娅 / 苔丝",
-      "views": "1333",
+      "views": "1337",
       "likes": "98",
-      "downloads": "462",
-      "comments": "12",
-      "status": "verified"
+      "downloads": "463",
+      "comments": "NA",
+      "status": "partial"
     }
   },
   "history": [
@@ -2203,6 +2203,306 @@
       "downloads": "254",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:14+00:00",
+      "timestamp_est": "2026-12-21T20:55:14-05:00",
+      "time_precision": "second",
+      "post_id": "1199941",
+      "title": "BTR-90 · 明日香",
+      "views": "495",
+      "likes": "57",
+      "downloads": "256",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:18+00:00",
+      "timestamp_est": "2026-12-21T20:55:18-05:00",
+      "time_precision": "second",
+      "post_id": "1193259",
+      "title": "F-14 · 机伶金花",
+      "views": "754",
+      "likes": "69",
+      "downloads": "277",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:22+00:00",
+      "timestamp_est": "2026-12-21T20:55:22-05:00",
+      "time_precision": "second",
+      "post_id": "1192442",
+      "title": "Leclerc S2/SXXI/AZUR · 玛奇玛",
+      "views": "974",
+      "likes": "78",
+      "downloads": "333",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:26+00:00",
+      "timestamp_est": "2026-12-21T20:55:26-05:00",
+      "time_precision": "second",
+      "post_id": "1191649",
+      "title": "Leclerc S2/SXXI/AZUR · 田山",
+      "views": "1954",
+      "likes": "141",
+      "downloads": "546",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:29+00:00",
+      "timestamp_est": "2026-12-21T20:55:29-05:00",
+      "time_precision": "second",
+      "post_id": "1184927",
+      "title": "T-90A / T-90S · 二阶堂希罗",
+      "views": "1284",
+      "likes": "80",
+      "downloads": "728",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:33+00:00",
+      "timestamp_est": "2026-12-21T20:55:33-05:00",
+      "time_precision": "second",
+      "post_id": "1182126",
+      "title": "MiG-29M · 明星日鞠",
+      "views": "1159",
+      "likes": "91",
+      "downloads": "677",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:36+00:00",
+      "timestamp_est": "2026-12-21T20:55:36-05:00",
+      "time_precision": "second",
+      "post_id": "1179899",
+      "title": "Jean Bart · 三鹰朝 / 夜",
+      "views": "302",
+      "likes": "29",
+      "downloads": "42",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:40+00:00",
+      "timestamp_est": "2026-12-21T20:55:40-05:00",
+      "time_precision": "second",
+      "post_id": "1177445",
+      "title": "T-90M / T-80BVM · 三角初华 / 纯田真奈",
+      "views": "1213",
+      "likes": "82",
+      "downloads": "428",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:43+00:00",
+      "timestamp_est": "2026-12-21T20:55:43-05:00",
+      "time_precision": "second",
+      "post_id": "1172310",
+      "title": "MiG-21 · 青云天空",
+      "views": "1519",
+      "likes": "116",
+      "downloads": "799",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:47+00:00",
+      "timestamp_est": "2026-12-21T20:55:47-05:00",
+      "time_precision": "second",
+      "post_id": "1170629",
+      "title": "F-2A / F-2A ADTW · 信浓",
+      "views": "1737",
+      "likes": "143",
+      "downloads": "1048",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:50+00:00",
+      "timestamp_est": "2026-12-21T20:55:50-05:00",
+      "time_precision": "second",
+      "post_id": "1168724",
+      "title": "ZTZ-96B · 目白阿尔丹",
+      "views": "1413",
+      "likes": "112",
+      "downloads": "797",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:54+00:00",
+      "timestamp_est": "2026-12-21T20:55:54-05:00",
+      "time_precision": "second",
+      "post_id": "1166476",
+      "title": "TIS-MA · 调月莉音",
+      "views": "543",
+      "likes": "89",
+      "downloads": "173",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:57+00:00",
+      "timestamp_est": "2026-12-21T20:55:57-05:00",
+      "time_precision": "second",
+      "post_id": "1165721",
+      "title": "Tosa · 土佐",
+      "views": "938",
+      "likes": "101",
+      "downloads": "397",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:01+00:00",
+      "timestamp_est": "2026-12-21T20:56:01-05:00",
+      "time_precision": "second",
+      "post_id": "1165268",
+      "title": "CM34 · 卜卜",
+      "views": "1041",
+      "likes": "87",
+      "downloads": "803",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:04+00:00",
+      "timestamp_est": "2026-12-21T20:56:04-05:00",
+      "time_precision": "second",
+      "post_id": "1165267",
+      "title": "VT-5 · 卜卜",
+      "views": "911",
+      "likes": "82",
+      "downloads": "557",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:08+00:00",
+      "timestamp_est": "2026-12-21T20:56:08-05:00",
+      "time_precision": "second",
+      "post_id": "1164381",
+      "title": "Merkava Mk.2D · 赤溟",
+      "views": "1795",
+      "likes": "131",
+      "downloads": "753",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:11+00:00",
+      "timestamp_est": "2026-12-21T20:56:11-05:00",
+      "time_precision": "second",
+      "post_id": "1163800",
+      "title": "KPz-70 · 小栗帽",
+      "views": "1770",
+      "likes": "140",
+      "downloads": "1021",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:15+00:00",
+      "timestamp_est": "2026-12-21T20:56:15-05:00",
+      "time_precision": "second",
+      "post_id": "1163162",
+      "title": "Leclerc S2/SXXI/AZUR · 爱丽速子",
+      "views": "1733",
+      "likes": "148",
+      "downloads": "659",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:18+00:00",
+      "timestamp_est": "2026-12-21T20:56:18-05:00",
+      "time_precision": "second",
+      "post_id": "1162501",
+      "title": "EBRC Jaguar · 瑟瑞斯",
+      "views": "894",
+      "likes": "93",
+      "downloads": "516",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:22+00:00",
+      "timestamp_est": "2026-12-21T20:56:22-05:00",
+      "time_precision": "second",
+      "post_id": "1161845",
+      "title": "TAM 2IP · 小栗帽",
+      "views": "1275",
+      "likes": "108",
+      "downloads": "698",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:25+00:00",
+      "timestamp_est": "2026-12-21T20:56:25-05:00",
+      "time_precision": "second",
+      "post_id": "1160931",
+      "title": "Challenger DS / Mk.2 · 茉莉安",
+      "views": "966",
+      "likes": "100",
+      "downloads": "416",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:29+00:00",
+      "timestamp_est": "2026-12-21T20:56:29-05:00",
+      "time_precision": "second",
+      "post_id": "1159729",
+      "title": "Centauro RGO · 多旺达",
+      "views": "1502",
+      "likes": "115",
+      "downloads": "710",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:33+00:00",
+      "timestamp_est": "2026-12-21T20:56:33-05:00",
+      "time_precision": "second",
+      "post_id": "1157663",
+      "title": "Leopard 2A4 · 伊切尔",
+      "views": "2583",
+      "likes": "120",
+      "downloads": "1401",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:36+00:00",
+      "timestamp_est": "2026-12-21T20:56:36-05:00",
+      "time_precision": "second",
+      "post_id": "1147396",
+      "title": "RDF/LT · 创升",
+      "views": "2386",
+      "likes": "121",
+      "downloads": "1298",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:56:40+00:00",
+      "timestamp_est": "2026-12-21T20:56:40-05:00",
+      "time_precision": "second",
+      "post_id": "1146873",
+      "title": "Su-27 / J-11 · 凯茜娅 / 苔丝",
+      "views": "1337",
+      "likes": "98",
+      "downloads": "463",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -2425,6 +2725,17 @@
       "comments": "NA",
       "discovered_posts": "27",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-22T01:55:14+00:00",
+      "timestamp_est": "2026-12-21T20:55:14-05:00",
+      "time_precision": "second",
+      "subscribers": "569",
+      "reputation": "2660",
+      "posts": "27",
+      "comments": "NA",
+      "discovered_posts": "27",
+      "status": "partial"
     }
   ],
   "metadata": {
@@ -2453,7 +2764,7 @@
         "#ussr",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:48+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:40+00:00"
     },
     "1147396": {
       "title": "RDF/LT · 创升",
@@ -2483,7 +2794,7 @@
         "#rdflt",
         "#camouflage"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:44+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:36+00:00"
     },
     "1157663": {
       "title": "Leopard 2A4 · 伊切尔",
@@ -2513,7 +2824,7 @@
         "#anime",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:39+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:33+00:00"
     },
     "1159729": {
       "title": "Centauro RGO · 多旺达",
@@ -2541,7 +2852,7 @@
         "#durandal",
         "#umamusume"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:35+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:29+00:00"
     },
     "1160931": {
       "title": "Challenger DS / Mk.2 · 茉莉安",
@@ -2568,7 +2879,7 @@
         "#anime",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:31+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:25+00:00"
     },
     "1161845": {
       "title": "TAM 2IP · 小栗帽",
@@ -2595,7 +2906,7 @@
         "#umamusume",
         "#oguricap"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:26+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:22+00:00"
     },
     "1162501": {
       "title": "EBRC Jaguar · 瑟瑞斯",
@@ -2620,7 +2931,7 @@
         "#tank",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:22+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:18+00:00"
     },
     "1163162": {
       "title": "Leclerc S2/SXXI/AZUR · 爱丽速子",
@@ -2647,7 +2958,7 @@
         "#leclerc_sxxi",
         "#leclerc_azur"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:17+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:15+00:00"
     },
     "1163800": {
       "title": "KPz-70 · 小栗帽",
@@ -2673,7 +2984,7 @@
         "#umamusumeprettyderby",
         "#oguricap"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:13+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:11+00:00"
     },
     "1164381": {
       "title": "Merkava Mk.2D · 赤溟",
@@ -2698,7 +3009,7 @@
         "#merkava_mk_2d",
         "#mainbattletank"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:09+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:08+00:00"
     },
     "1165267": {
       "title": "VT-5 · 卜卜",
@@ -2722,7 +3033,7 @@
         "#anime",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:04+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:04+00:00"
     },
     "1165268": {
       "title": "CM34 · 卜卜",
@@ -2746,7 +3057,7 @@
         "#anime",
         "#snowbreak_containment_zone"
       ],
-      "metadata_checked_at": "2026-12-20T21:30:00+00:00"
+      "metadata_checked_at": "2026-12-22T01:56:01+00:00"
     },
     "1165721": {
       "title": "Tosa · 土佐",
@@ -2770,7 +3081,7 @@
         "#tosa",
         "#azur_lane"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:56+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:57+00:00"
     },
     "1166476": {
       "title": "TIS-MA · 调月莉音",
@@ -2794,7 +3105,7 @@
         "#plane",
         "#tsukatsuki_rio"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:51+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:54+00:00"
     },
     "1168159": {
       "title": "Spitfire Mk IXc · 可畏",
@@ -2849,7 +3160,7 @@
         "#medium_tank",
         "#premiumtank"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:31+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:50+00:00"
     },
     "1170629": {
       "title": "F-2A / F-2A ADTW · 信浓",
@@ -2875,7 +3186,7 @@
         "#f2a",
         "#f2a_adtw"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:27+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:47+00:00"
     },
     "1172310": {
       "title": "MiG-21 · 青云天空",
@@ -2905,7 +3216,7 @@
         "#italy",
         "#great_britain"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:23+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:43+00:00"
     },
     "1177445": {
       "title": "T-90M / T-80BVM · 三角初华 / 纯田真奈",
@@ -2934,7 +3245,7 @@
         "#tank",
         "#medium_tank"
       ],
-      "metadata_checked_at": "2026-12-20T21:29:18+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:40+00:00"
     },
     "1179207": {
       "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
@@ -2986,7 +3297,7 @@
         "#yoru",
         "#jean_bart"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:59+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:36+00:00"
     },
     "1182126": {
       "title": "MiG-29M · 明星日鞠",
@@ -3011,7 +3322,7 @@
         "#akeboshi_himari",
         "#mig_29m"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:54+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:33+00:00"
     },
     "1184927": {
       "title": "T-90A / T-90S · 二阶堂希罗",
@@ -3040,7 +3351,7 @@
         "#t_90s",
         "#bhishma"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:50+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:29+00:00"
     },
     "1191649": {
       "title": "Leclerc S2/SXXI/AZUR · 田山",
@@ -3069,7 +3380,7 @@
         "#leclerc_azur",
         "#smoking_behind_the_supermarket_with_you"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:45+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:26+00:00"
     },
     "1192442": {
       "title": "Leclerc S2/SXXI/AZUR · 玛奇玛",
@@ -3099,7 +3410,7 @@
         "#leclerc_sxxi",
         "#leclerc_azur"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:41+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:22+00:00"
     },
     "1193259": {
       "title": "F-14 · 机伶金花",
@@ -3126,7 +3437,7 @@
         "#f_14d",
         "#f_14b"
       ],
-      "metadata_checked_at": "2026-12-20T21:28:37+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:18+00:00"
     },
     "1199941": {
       "title": "BTR-90 · 明日香",
@@ -3152,18 +3463,42 @@
         "#light_tank"
       ],
       "published_label": "18 December, 00:02",
-      "metadata_checked_at": "2026-12-21T19:42:20+00:00"
+      "metadata_checked_at": "2026-12-22T01:55:14+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 1,
-    "core_success": 1,
+    "attempted": 25,
+    "core_success": 25,
     "failed_post_ids": [],
     "partial_post_ids": [
-      "1199941"
+      "1199941",
+      "1193259",
+      "1192442",
+      "1191649",
+      "1184927",
+      "1182126",
+      "1179899",
+      "1177445",
+      "1172310",
+      "1170629",
+      "1168724",
+      "1166476",
+      "1165721",
+      "1165268",
+      "1165267",
+      "1164381",
+      "1163800",
+      "1163162",
+      "1162501",
+      "1161845",
+      "1160931",
+      "1159729",
+      "1157663",
+      "1147396",
+      "1146873"
     ],
-    "last_valid_post_at": "2026-12-21T19:42:20+00:00"
+    "last_valid_post_at": "2026-12-22T01:56:40+00:00"
   }
 }
