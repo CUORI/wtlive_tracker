@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:38:25+00:00",
+  "generated_at": "2026-12-23T21:57:47+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -3233,6 +3233,17 @@
       "comments": "NA",
       "discovered_posts": "27",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-23T21:57:47+00:00",
+      "timestamp_est": "2026-12-23T16:57:47-05:00",
+      "time_precision": "second",
+      "subscribers": "572",
+      "reputation": "2669",
+      "posts": "27",
+      "comments": "NA",
+      "discovered_posts": "27",
+      "status": "partial"
     }
   ],
   "metadata": {
@@ -3964,14 +3975,12 @@
     }
   },
   "health": {
-    "status": "partial",
+    "status": "degraded",
     "account_status": "partial",
-    "attempted": 1,
-    "core_success": 1,
+    "attempted": 0,
+    "core_success": 0,
     "failed_post_ids": [],
-    "partial_post_ids": [
-      "1199941"
-    ],
+    "partial_post_ids": [],
     "last_valid_post_at": "2026-12-23T21:38:22+00:00"
   }
 }
