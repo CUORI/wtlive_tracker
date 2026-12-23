@@ -10,5 +10,6 @@
   "max_posts_per_run": 60,
   "excluded_post_ids": [
     "1055827"
-  ]
+  ],
+  "focus_interval_hours": 336
 }
