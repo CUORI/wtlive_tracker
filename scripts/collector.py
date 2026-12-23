@@ -278,7 +278,7 @@ def run():
                 m=metadata.get(pid,{})
                 needs_metadata=not m.get("metadata_checked_at") or not m.get("published_at")
                 recent=False
-                try: recent=timedelta(0)<=now-datetime.fromisoformat(m["published_at"])<timedelta(hours=72)
+                try: recent=timedelta(0)<=now-datetime.fromisoformat(m["published_at"])<timedelta(hours=CONFIG.get('focus_interval_hours', 336))
                 except (KeyError,ValueError,TypeError): pass
                 if not args.all and not needs_metadata and not recent and pid not in CONFIG["hourly_post_ids"] and pid in last and now-last[pid]<timedelta(hours=CONFIG["legacy_interval_hours"]): continue
                 v={}; st="verified"
