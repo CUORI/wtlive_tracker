@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:38:07+00:00",
+  "generated_at": "2026-12-25T01:56:02+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -31,14 +31,14 @@
   },
   "latest": {
     "1199941": {
-      "timestamp_utc": "2026-12-24T21:38:04+00:00",
-      "timestamp_est": "2026-12-24T16:38:04-05:00",
+      "timestamp_utc": "2026-12-25T01:55:59+00:00",
+      "timestamp_est": "2026-12-24T20:55:59-05:00",
       "time_precision": "second",
       "post_id": "1199941",
       "title": "BTR-90 · 明日香",
-      "views": "670",
+      "views": "673",
       "likes": "60",
-      "downloads": "349",
+      "downloads": "350",
       "comments": "NA",
       "status": "partial"
     },
@@ -3307,6 +3307,18 @@
       "downloads": "349",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-25T01:55:59+00:00",
+      "timestamp_est": "2026-12-24T20:55:59-05:00",
+      "time_precision": "second",
+      "post_id": "1199941",
+      "title": "BTR-90 · 明日香",
+      "views": "673",
+      "likes": "60",
+      "downloads": "350",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -3687,6 +3699,17 @@
     {
       "timestamp_utc": "2026-12-24T21:38:04+00:00",
       "timestamp_est": "2026-12-24T16:38:04-05:00",
+      "time_precision": "second",
+      "subscribers": "572",
+      "reputation": "2671",
+      "posts": "27",
+      "comments": "NA",
+      "discovered_posts": "27",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-25T01:55:58+00:00",
+      "timestamp_est": "2026-12-24T20:55:58-05:00",
       "time_precision": "second",
       "subscribers": "572",
       "reputation": "2671",
@@ -4421,7 +4444,7 @@
         "#light_tank"
       ],
       "published_label": "18 December, 00:02",
-      "metadata_checked_at": "2026-12-24T21:38:04+00:00"
+      "metadata_checked_at": "2026-12-25T01:55:59+00:00"
     }
   },
   "health": {
@@ -4433,6 +4456,6 @@
     "partial_post_ids": [
       "1199941"
     ],
-    "last_valid_post_at": "2026-12-24T21:38:04+00:00"
+    "last_valid_post_at": "2026-12-25T01:55:59+00:00"
   }
 }
