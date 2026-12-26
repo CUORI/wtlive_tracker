@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T19:46:05+00:00",
+  "generated_at": "2026-12-26T23:08:11+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -31,12 +31,12 @@
   },
   "latest": {
     "1199941": {
-      "timestamp_utc": "2026-12-26T19:45:55+00:00",
-      "timestamp_est": "2026-12-26T14:45:55-05:00",
+      "timestamp_utc": "2026-12-26T23:08:08+00:00",
+      "timestamp_est": "2026-12-26T18:08:08-05:00",
       "time_precision": "second",
       "post_id": "1199941",
       "title": "BTR-90 · 明日香",
-      "views": "746",
+      "views": "750",
       "likes": "61",
       "downloads": "399",
       "comments": "NA",
@@ -4027,6 +4027,18 @@
       "downloads": "733",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-26T23:08:08+00:00",
+      "timestamp_est": "2026-12-26T18:08:08-05:00",
+      "time_precision": "second",
+      "post_id": "1199941",
+      "title": "BTR-90 · 明日香",
+      "views": "750",
+      "likes": "61",
+      "downloads": "399",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -4495,6 +4507,17 @@
     {
       "timestamp_utc": "2026-12-26T19:45:53+00:00",
       "timestamp_est": "2026-12-26T14:45:53-05:00",
+      "time_precision": "second",
+      "subscribers": "573",
+      "reputation": "2674",
+      "posts": "27",
+      "comments": "NA",
+      "discovered_posts": "27",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2026-12-26T23:08:06+00:00",
+      "timestamp_est": "2026-12-26T18:08:06-05:00",
       "time_precision": "second",
       "subscribers": "573",
       "reputation": "2674",
@@ -5229,20 +5252,18 @@
         "#light_tank"
       ],
       "published_label": "18 December, 00:02",
-      "metadata_checked_at": "2026-12-26T19:45:55+00:00"
+      "metadata_checked_at": "2026-12-26T23:08:08+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 3,
-    "core_success": 3,
+    "attempted": 1,
+    "core_success": 1,
     "failed_post_ids": [],
     "partial_post_ids": [
-      "1199941",
-      "1179207",
-      "1168159"
+      "1199941"
     ],
-    "last_valid_post_at": "2026-12-26T19:46:02+00:00"
+    "last_valid_post_at": "2026-12-26T23:08:08+00:00"
   }
 }
