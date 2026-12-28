@@ -1,7 +1,20 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CUORI / WT Skin Converter</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101821;color:#eef2f7;font:15px/1.6 system-ui}main{max-width:990px;margin:auto;padding:5vh 24px}header,.row,.flex{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;color:#ecc883;font:700 14px monospace;letter-spacing:2px}h1{font-size:34px;margin:32px 0 4px}p,small,label{color:#abbccc}section{background:#192532;padding:24px;border:1px solid #304052;border-radius:14px;margin:20px 0}#drop{border:1px dashed #719ab3;text-align:center;padding:32px;background:linear-gradient(110deg,#172737,#203449)}button,a,input,select{font:inherit;color:white;background:#101b25;border:1px solid #45576b;border-radius:7px;padding:9px 13px;max-width:100%}button,a{cursor:pointer;font-weight:650;text-decoration:none}button:hover{border-color:#ffd98e}#go,a{background:#ecc883;color:#131c27}button:disabled{opacity:.5;cursor:default}.row{border-top:1px solid #354453;padding:13px 0}.row span,label{flex:1;min-width:110px;overflow-wrap:anywhere}.row input[type=text]{width:36%}input[type=checkbox]{accent-color:#ebc078;width:19px;height:19px}label input{display:block;width:100%}#status{color:#ffd995}h3{margin:0 0 16px}code{color:#8fd6cf}progress{width:100%;accent-color:#ecc883}footer{font-size:13px;color:#94abbb}
-header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} summary{cursor:pointer;padding:10px 0;overflow-wrap:anywhere}summary button{margin-left:15px;padding:3px 9px}details{border-bottom:1px solid #364556}details input,details select{flex:1;min-width:0}dialog{background:#152233;color:#eee;border:1px solid #526477;max-width:94%;max-height:80vh}pre{white-space:pre-wrap;overflow-wrap:anywhere}details summary span{font-size:14px;color:#9dd9d0} @media(max-width:600px){details input,details select{flex-basis:100%}}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:18px 0 6px;max-height:330px;overflow:auto}#choices label{display:flex;align-items:center;gap:9px;background:#111c28;border:1px solid #374959;padding:9px;border-radius:8px;cursor:pointer;font-size:14px;color:#e1e6eb}#choices label:has(:checked){border-color:#efc478;background:#30302a}#choices input{margin:0;flex:none}#choices small{display:block;font:12px monospace;margin-top:3px}#total{color:#efc478}#family{color:#efc478}#vehicle{flex:1;min-width:185px}#batch{background:#ecc883;color:#101821}#choices label:has(:disabled){opacity:.57;cursor:default}#choices{max-height:310px}.tools{gap:8px;margin-top:12px}.tools button{font-size:14px;padding:8px 12px}#notice{color:#9dd9d0;display:block;margin:8px 0}#vehicle{width:100%;flex:auto}#manualID{min-width:160px;flex:1}#bindings .row{display:grid;gap:8px}#bindings .row>*{min-width:0;width:100%}#bindings summary input{width:18px;flex:none}#srcKey,#dest{min-width:120px;flex:1}@media(max-width:600px){#bindings .row{display:flex}#bindings .row button{width:auto}}</style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a>　<a href="./studio.html#radar">选题雷达</a></nav><span>CUoRI　/　BLK MULTI　v3.4</span></header>
+header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} summary{cursor:pointer;padding:10px 0;overflow-wrap:anywhere}summary button{margin-left:15px;padding:3px 9px}details{border-bottom:1px solid #364556}details input,details select{flex:1;min-width:0}dialog{background:#152233;color:#eee;border:1px solid #526477;max-width:94%;max-height:80vh}pre{white-space:pre-wrap;overflow-wrap:anywhere}details summary span{font-size:14px;color:#9dd9d0} @media(max-width:600px){details input,details select{flex-basis:100%}}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:18px 0 6px;max-height:330px;overflow:auto}#choices label{display:flex;align-items:center;gap:9px;background:#111c28;border:1px solid #374959;padding:9px;border-radius:8px;cursor:pointer;font-size:14px;color:#e1e6eb}#choices label:has(:checked){border-color:#efc478;background:#30302a}#choices input{margin:0;flex:none}#choices small{display:block;font:12px monospace;margin-top:3px}#total{color:#efc478}#family{color:#efc478}#vehicle{flex:1;min-width:185px}#batch{background:#ecc883;color:#101821}#choices label:has(:disabled){opacity:.57;cursor:default}#choices{max-height:310px}.tools{gap:8px;margin-top:12px}.tools button{font-size:14px;padding:8px 12px}#notice{color:#9dd9d0;display:block;margin:8px 0}#vehicle{width:100%;flex:auto}#manualID{min-width:160px;flex:1}#bindings .row{display:grid;gap:8px}#bindings .row>*{min-width:0;width:100%}#bindings summary input{width:18px;flex:none}#srcKey,#dest{min-width:120px;flex:1}@media(max-width:600px){#bindings .row{display:flex}#bindings .row button{width:auto}}#bindings details{margin:14px 0;background:#121d28;border:1px solid #384e62;border-radius:12px;padding:0 14px 12px}
+#bindings summary{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:#eff6ff;padding:14px 0 4px}
+#bindings summary:before{content:'▸';color:#95b9cd}#bindings details[open] summary:before{content:'▾'}
+#bindings summary span{flex:1;min-width:135px;font-weight:600}#bindings summary button,#bindings button,.clipbar button{margin:0;padding:7px 10px;font-size:13px}
+#bindings summary .paste,.clipbar span{color:#ecc883}#bindings .delete{color:#f4aaa3}
+.clipbar{background:#101923;padding:12px;border-radius:9px;margin:12px 0;gap:8px}.clipbar span{flex:1;min-width:180px}
+#bindings .rule{margin:14px 0;padding:12px;border-radius:9px;background:#1c2b39}
+#bindings .pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+#bindings .pair label{font-size:13px;color:#9bd7e5;min-width:0}#bindings .pair label:last-child{color:#edcc8d}
+#bindings .pair input,#bindings .pair select{margin-top:6px;width:100%;min-width:0;font-size:14px;padding:10px}
+#bindings .arrow{padding:0 0 10px;color:#94abbf}#bindings .actual{font:13px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#c3d4e3;flex:1;min-width:150px}
+#bindings .foot{margin-top:10px;gap:8px}#bindings summary+small{display:block;margin:4px 0 10px}
+@media(max-width:660px){#bindings .pair{grid-template-columns:1fr}#bindings .arrow{display:none}#bindings summary span{min-width:65%}}
+</style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a>　<a href="./studio.html#radar">选题雷达</a></nav><span>CUoRI　/　BLK MULTI　v3.5</span></header>
 <h1>战雷贴图转换</h1>Substance Painter　→　DDS + BLK
 <section id=drop><h3>拖入 ZIP、PNG 或已制作的 DDS 对</h3><p>仅在本机处理，自动按材质名分组。支持整个导出目录，可从 BLK 读取载具和贴图前缀。</p>
 <input type=file id=pick multiple hidden accept=".zip,.png,.dds,.blk"><input type=file id=dir webkitdirectory hidden multiple><button onclick="pick.click()">选择文件</button>　<button onclick="dir.click()">选择文件夹</button></section>
@@ -12,12 +25,13 @@ header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:
 <div class="flex tools"><button id=allMatches>全选搜索结果</button><button id=review>查看待添加</button><button id=resetPicked>清空勾选</button><button id=batch>批量添加（0）</button></div>
 <div id="choices"></div><small id="hits"></small><small id=notice role=status></small>
 <div class="flex tools"><input id=manualID placeholder="自定义载具 ID"><button id=add>添加 ID</button><input type=file id=extraBlk multiple hidden accept=".blk"><button onclick="document.getElementById('extraBlk').click()">追加 BLK</button><button id=clear>移除全部已添加</button></div>
-<p>展开载具，左侧填写游戏原资源前缀（多个用逗号隔开），右侧选择共用的 DDS 组。自动配对 _c 和 _n。推测前缀请在游戏内验证。</p>
-<small>导入新贴图会保留手动选择并重置贴图绑定。追加模板会重新读取同名载具的映射。只打包实际引用的贴图。仅解析 _c / _n 前缀，不复制其他规则。已有 DDS 原样打包，和 PNG 同名时优先使用 PNG。</small>
-<h3>BLK 可视化编辑器</h3>
+<h3>BLK 贴图映射</h3>
+<p>每个 BLK 对应一辆载具。左边填游戏原贴图的名称前缀，右边选你制作的替换贴图。每条规则同时替换颜色图（_c）和材质图（_n）。</p>
+<small>复制后在另一辆载具上粘贴，会覆盖它的映射，保留 BLK 文件名。只复制当前生效的规则，可撤销上一次粘贴。</small>
+<div class="flex clipbar"><span id=clipLabel role=status>尚未复制映射</span><button id=pasteMany disabled>粘贴到勾选载具</button><button id=undoPaste disabled>撤销粘贴</button></div>
 <div class=flex><button id=mark>全选载具</button><button id=none>取消选择</button><span id=marked></span></div>
-<div class=flex><input id=srcKey placeholder="原资源前缀，可用逗号分隔"><select id=dest aria-label="批量输出贴图"></select><button id=applyMap>应用到勾选载具</button></div>
-<small>相同前缀会改绑。选“不替换”可批量移除。勾选只用于批改，不影响导出。</small><p id=mapInfo role=status></p><div id=bindings></div><br><button id=preview>查看 BLK</button><dialog id=dialog><button onclick="this.parentElement.close()">关闭</button><pre id=codes></pre></dialog></section>
+<details><summary>批量修改单条规则</summary><div class=flex><input id=srcKey placeholder="原资源前缀，可用逗号分隔"><select id=dest aria-label="批量输出贴图"></select><button id=applyMap>应用到勾选载具</button></div>
+<small>相同前缀会改绑。选“不替换”可批量移除。勾选只用于批改，不影响导出。</small></details><small>重新导入会重置映射。追加 BLK 会重读同名载具，仅解析 _c / _n 前缀。请在游戏中核对推测的原贴图名。</small><p id=mapInfo role=status></p><div id=bindings></div><br><button id=preview>查看 BLK</button><dialog id=dialog><button onclick="this.parentElement.close()">关闭</button><pre id=codes></pre></dialog></section>
 <section><h3>03　涂装包设置</h3><div class=flex><label>目录名<input id=folder value="custom_skin"></label><label style="max-width:140px">金属度中间调<input id=gamma type=number step=.01 min=.01 max=9.99 value=0.70></label></div>
 <p><code>_c</code>　BaseColor<br><code>_n</code>　R 金属度色阶　·　G 反相 Normal G　·　B 反相粗糙度　·　A Normal R</p>
 <small>DXT5 / BC3　·　完整 Mipmap　·　按勾选项重建 replace_tex，原 BLK 的其他规则不会复制。</small></section>
@@ -106,6 +120,46 @@ let rows=[],running=false
 const vehicles=new Map(),templates=new Map(),safe=/^[a-z0-9_.-]+$/i
 let syncing=false
 function invalidate(){save.hidden=true;$('disk').hidden=true}
+let copied=null,undoState=[]
+const cloneMap=v=>JSON.parse(JSON.stringify(v))
+function activeRules(m){
+ return Object.entries(m.links).filter(([k,l])=>l.to!==''&&(k.startsWith('custom')||rows[+k]?.on.checked)).map(([,l])=>l)
+}
+function validRules(ls){
+ let keys=new Set()
+ if(!ls.length)return '没有可复制的生效规则'
+ for(let l of ls){
+ if(!rows[+l.to]?.on.checked||!safe.test(rows[+l.to].out.value.trim()))return '请检查目标贴图和输出名'
+ for(let k of l.key){if(!safe.test(k)||keys.has(k.toLowerCase()))return '请检查空白、重复或非法的原贴图前缀';keys.add(k.toLowerCase())}
+ }
+}
+function copyRules(id){
+ let rules=activeRules(vehicles.get(id)),err=validRules(rules)
+ if(err){$('mapInfo').textContent=err;return}
+ copied={id,rules:cloneMap(rules)}
+ $('mapInfo').textContent='';sync()
+}
+function pasteRules(ids){
+ if(!copied)return
+ let err=validRules(copied.rules)
+ if(err){$('mapInfo').textContent=err+'，请重新复制';return}
+ let targets=ids.filter(id=>id!==copied.id&&vehicles.has(id))
+ if(!targets.length)return
+ undoState=targets.map(id=>{
+ let m=vehicles.get(id),old={id,m,links:cloneMap(m.links),source:m.source}
+ m.links={};m.source=copied.id
+ for(let rule of copied.rules)m.links['custom'+serial++]=cloneMap(rule)
+ if(targets.length===1)m.open=true
+ return old
+ })
+ sync();$('mapInfo').textContent='已从 '+copied.id+'.blk 粘贴到 '+(targets.length===1?targets[0]+'.blk':targets.length+' 个 BLK')
+}
+$('pasteMany').onclick=()=>pasteRules([...vehicles.keys()].filter(id=>vehicles.get(id).mark))
+$('undoPaste').onclick=()=>{
+ for(let {id,m,links,source} of undoState)if(vehicles.get(id)===m){m.links=links;m.source=source}
+ undoState=[];sync();$('mapInfo').textContent='已撤销粘贴'
+}
+function node(tag,txt,cls){let el=document.createElement(tag);el.textContent=txt||'';el.className=cls||'';return el}
 function sync(){
  if(syncing)return
  syncing=true;invalidate();$('notice').textContent=''
@@ -114,19 +168,30 @@ function sync(){
  $('bindings').replaceChildren()
  let prev=$('dest').value;$('dest').replaceChildren(new Option('选择目标贴图','-'),new Option('不替换',''),...options.map(i=>new Option(rows[i].out.value,i)));if(prev&&options.map(String).includes(prev))$('dest').value=prev
  for(let [id,model] of vehicles){
- let box=document.createElement('details');box.open=vehicles.size<4||model.open
+ let box=document.createElement('details');box.open=model.open??(vehicles.size<4)
  let summary=document.createElement('summary'),remove=document.createElement('button')
  let known=templates.get(id)||[],guess=id.replaceAll('-','_')
  let main=known.find(k=>k===guess)||known.find(k=>!extra(k))||guess
  let label=document.createElement('span')
  let check=document.createElement('input');check.type='checkbox';check.checked=!!model.mark;check.setAttribute('aria-label','批改 '+id);check.onchange=()=>{model.mark=check.checked;countMarked()}
- summary.append(check,label,remove);box.append(summary);remove.textContent='移除'
+ let copy=node('button','复制映射'),paste=node('button','粘贴映射','paste'),status=node('small')
+ copy.onclick=e=>{e.preventDefault();copyRules(id)}
+ paste.onclick=e=>{e.preventDefault();pasteRules([id])}
+ paste.disabled=!copied||copied.id===id
+ paste.title=copied?'覆盖为 '+copied.id+'.blk 的规则':'请先复制其他载具的映射'
+ summary.append(check,label,copy,paste,remove);box.append(summary,status);remove.textContent='移除载具';remove.className='delete'
  remove.onclick=e=>{e.preventDefault();vehicles.delete(id);sync()}
  box.ontoggle=()=>model.open=box.open
- function title(){label.textContent=id+'.blk  ·  '+(known.includes(main)?'来自 BLK':'推测前缀')+'  ·  '+[...new Set(Object.entries(model.links).filter(([k,l])=>l.to!==''&&(k.startsWith('custom')||options.includes(+k))).map(([k,l])=>rows[+l.to]?.out.value))].join(' / ')}
+ function title(){
+ let rules=activeRules(model)
+ label.textContent=id+'.blk'
+ status.textContent=(model.source?'复制自 '+model.source+'.blk':known.includes(main)?'来自 BLK':'默认前缀由载具 ID 推测')+' · '+rules.length+' 条映射'+(!rules.length?' · 请添加规则':'')
+ copy.disabled=!rules.length
+ }
  for(let i of [...options,...Object.keys(model.links).filter(k=>k.startsWith('custom'))]){
  let custom=String(i).startsWith('custom')
  let row=rows[i]||{out:{value:''},id:'附加映射'},prefix=row.out.value.trim(),primary=i===body&&!row.extra
+ if(!model.links[i]&&model.source)continue
  if(!model.links[i]){
  let same=options.find(j=>rows[j].out.value===main)
  let aliases=[main]
@@ -135,17 +200,22 @@ function sync(){
  }
  let link=model.links[i]
  if(!custom&&!options.includes(+link.to))link.to=''
- let line=document.createElement('div');line.className='row';line.title=row.id
- let from=document.createElement('input'),to=document.createElement('select')
- from.value=link.key.join(', ');from.placeholder='原贴图前缀';from.setAttribute('aria-label',id+' 原始资源名')
- to.add(new Option('不替换',''))
+ if(link.to==='')continue
+ let line=node('div','','rule'),pair=node('div','','pair'),left=node('label','游戏原贴图 · 前缀（from）'),right=node('label','涂装包 · 替换贴图（to）')
+ let from=node('input'),to=node('select'),actual=node('div','','actual'),foot=node('div','','flex foot')
+ from.value=link.key.join(', ');from.placeholder='不含 _c / _n，多个用逗号隔开'
+ if(!options.includes(+link.to))to.add(new Option('目标未勾选，请重选',link.to))
  for(let j of options)to.add(new Option(rows[j].out.value+'  ·  '+rows[j].id,j))
- to.value=link.to;from.disabled=!to.value
- from.oninput=()=>{link.key=from.value.split(/[,，]/).map(x=>x.trim());invalidate()}
- to.onchange=()=>{link.to=to.value;from.disabled=!to.value;title();invalidate()}
- let del=document.createElement('button');del.textContent='移除';del.onclick=()=>{if(custom)delete model.links[i];else link.to='';sync()}
- line.style.gridTemplateColumns='minmax(0,1fr) auto minmax(0,1fr) auto'
- line.append(from,' → ',to,del);box.append(line)
+ to.value=link.to
+ function explain(){
+ let r=rows[+link.to],out=r?.out.value.trim()
+ actual.textContent=!r?.on.checked?'目标贴图未勾选':link.key.map(k=>k?['颜色  '+k+'_c*  →  '+out+'_c.dds','材质  '+k+'_n*  →  '+out+'_n.dds'].join('\n'):'填写左侧原贴图前缀后显示实际替换文件').join('\n')
+ }
+ from.oninput=()=>{link.key=from.value.split(/[,，]/).map(x=>x.trim());explain();invalidate()}
+ to.onchange=()=>{link.to=to.value;explain();invalidate()}
+ let del=node('button','删除规则','delete');del.onclick=()=>{if(custom)delete model.links[i];else link.to='';model.open=true;sync()}
+ left.append(from);right.append(to);pair.append(left,node('span','→','arrow'),right)
+ explain();foot.append(actual,del);line.append(pair,foot);box.append(line)
  }
  let plus=document.createElement('button');plus.textContent='＋ 添加映射';plus.disabled=!options.length;plus.onclick=()=>{model.open=true;model.links['custom'+serial++]={key:[''],to:String(options[0])};sync()}
  box.append(plus);title();$('bindings').append(box)
@@ -153,7 +223,11 @@ function sync(){
  $('total').textContent=vehicles.size+' 个 BLK';syncing=false;countMarked();drawChoices()
 }
 let serial=0
-function countMarked(){$('marked').textContent='已勾选 '+[...vehicles.values()].filter(m=>m.mark).length+' / '+vehicles.size}
+function countMarked(){
+ $('clipLabel').textContent=copied?'已复制 '+copied.id+'.blk · '+copied.rules.length+' 条规则':'尚未复制映射'
+ $('pasteMany').disabled=!copied||![...vehicles].some(([id,m])=>m.mark&&id!==copied.id)
+ $('undoPaste').disabled=!undoState.some(x=>vehicles.get(x.id)===x.m)
+ $('marked').textContent='已勾选 '+[...vehicles.values()].filter(m=>m.mark).length+' / '+vehicles.size}
 for(let b of ['mark','none'])$(b).onclick=()=>{for(let m of vehicles.values())m.mark=b==='mark';sync()}
 $('applyMap').onclick=()=>{
  let keys=[...new Set($('srcKey').value.split(/[,，]/).map(x=>x.trim().toLowerCase()))],to=$('dest').value,models=[...vehicles.values()].filter(m=>m.mark)
@@ -280,7 +354,7 @@ async function load(files){
  if(running)return
  running=true;go.disabled=true;save.hidden=true;$('disk').hidden=true;list.replaceChildren();rows=[];msg('正在识别材质…')
  try{
- let groups=new Map(),ddsPairs=new Map(),prefix='',count=0;templates.clear();for(let v of vehicles.values())v.links={};sync()
+ let groups=new Map(),ddsPairs=new Map(),prefix='',count=0;templates.clear();copied=null;undoState=[];$('mapInfo').textContent='';for(let v of vehicles.values()){v.links={};delete v.source}sync()
  for(let f of files)for(let a of /\.zip$/i.test(f.name)?await unpack(f):[f]){
  if(/\.blk$/i.test(a.name)){
  let match=await readBlk(a)
@@ -297,6 +371,7 @@ async function load(files){
  for(let [id,maps] of [...groups,...ddsPairs]){
  if(maps.dds&&rows.some(r=>r.out.value===id))continue
  let target=maps.dds?id:/(_|^)body$/i.test(id)?prefix||'body':/(dipense|dispenser)$/i.test(id)?'an_ale_40_dispenser':''
+ if(!maps.dds&&target==='body'&&rows.some(r=>r.out.value===target)){let n=2;while(rows.some(r=>r.out.value==='body_'+n))n++;target='body_'+n}
  let el=document.createElement('div');el.className='row';el.innerHTML='<input type=checkbox><span></span><input type=text placeholder="填写游戏贴图名前缀"><select><option>2048</option><option>4096</option><option>1024</option></select>'
  let [on,label,out,res]=el.children,missing=(maps.dds?['c','n']:['basecolor','metallic','roughness','normal']).filter(k=>!maps[k])
  label.textContent=id+(missing.length?' 缺少 '+missing.join(', '):'');out.value=target;on.disabled=!!missing.length;on.checked=!!target&&!on.disabled;res.value=target.startsWith('an_ale')?'2048':'4096'
