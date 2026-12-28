@@ -1,15 +1,18 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CUORI / WT Skin Converter</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101821;color:#eef2f7;font:15px/1.6 system-ui}main{max-width:990px;margin:auto;padding:5vh 24px}header,.row,.flex{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;color:#ecc883;font:700 14px monospace;letter-spacing:2px}h1{font-size:34px;margin:32px 0 4px}p,small,label{color:#abbccc}section{background:#192532;padding:24px;border:1px solid #304052;border-radius:14px;margin:20px 0}#drop{border:1px dashed #719ab3;text-align:center;padding:32px;background:linear-gradient(110deg,#172737,#203449)}button,a,input,select{font:inherit;color:white;background:#101b25;border:1px solid #45576b;border-radius:7px;padding:9px 13px;max-width:100%}button,a{cursor:pointer;font-weight:650;text-decoration:none}button:hover{border-color:#ffd98e}#go,a{background:#ecc883;color:#131c27}button:disabled{opacity:.5;cursor:default}.row{border-top:1px solid #354453;padding:13px 0}.row span,label{flex:1;min-width:110px;overflow-wrap:anywhere}.row input[type=text]{width:36%}input[type=checkbox]{accent-color:#ebc078;width:19px;height:19px}label input{display:block;width:100%}#status{color:#ffd995}h3{margin:0 0 16px}code{color:#8fd6cf}progress{width:100%;accent-color:#ecc883}footer{font-size:13px;color:#94abbb}
-header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} summary{cursor:pointer;padding:10px 0;overflow-wrap:anywhere}summary button{margin-left:15px;padding:3px 9px}details{border-bottom:1px solid #364556}details input,details select{flex:1;min-width:0}dialog{background:#152233;color:#eee;border:1px solid #526477;max-width:94%;max-height:80vh}pre{white-space:pre-wrap;overflow-wrap:anywhere}details summary span{font-size:14px;color:#9dd9d0} @media(max-width:600px){details input,details select{flex-basis:100%}}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:18px 0 6px;max-height:330px;overflow:auto}#choices label{display:flex;align-items:center;gap:9px;background:#111c28;border:1px solid #374959;padding:9px;border-radius:8px;cursor:pointer;font-size:14px;color:#e1e6eb}#choices label:has(:checked){border-color:#efc478;background:#30302a}#choices input{margin:0;flex:none}#choices small{display:block;font:12px monospace;margin-top:3px}#total{color:#efc478}#family{color:#efc478}#vehicle{flex:1;min-width:185px}</style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a></nav><span>CUoRI　/　BLK MULTI　v3.1</span></header>
+header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} summary{cursor:pointer;padding:10px 0;overflow-wrap:anywhere}summary button{margin-left:15px;padding:3px 9px}details{border-bottom:1px solid #364556}details input,details select{flex:1;min-width:0}dialog{background:#152233;color:#eee;border:1px solid #526477;max-width:94%;max-height:80vh}pre{white-space:pre-wrap;overflow-wrap:anywhere}details summary span{font-size:14px;color:#9dd9d0} @media(max-width:600px){details input,details select{flex-basis:100%}}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:18px 0 6px;max-height:330px;overflow:auto}#choices label{display:flex;align-items:center;gap:9px;background:#111c28;border:1px solid #374959;padding:9px;border-radius:8px;cursor:pointer;font-size:14px;color:#e1e6eb}#choices label:has(:checked){border-color:#efc478;background:#30302a}#choices input{margin:0;flex:none}#choices small{display:block;font:12px monospace;margin-top:3px}#total{color:#efc478}#family{color:#efc478}#vehicle{flex:1;min-width:185px}#batch{background:#ecc883;color:#101821}#choices label:has(:disabled){opacity:.57;cursor:default}#choices{max-height:310px}.tools{gap:8px;margin-top:12px}.tools button{font-size:14px;padding:8px 12px}#notice{color:#9dd9d0;display:block;margin:8px 0}#vehicle{width:100%;flex:auto}#manualID{min-width:160px;flex:1}</style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a></nav><span>CUoRI　/　BLK MULTI　v3.2</span></header>
 <h1>战雷贴图转换</h1>Substance Painter　→　DDS + BLK
 <section id=drop><h3>拖入 ZIP、PNG 或已制作的 DDS 对</h3><p>仅在本机处理，自动按材质名分组。支持整个导出目录，默认使用 F-104S TAF 预设。</p>
 <input type=file id=pick multiple hidden accept=".zip,.png,.dds,.blk"><input type=file id=dir webkitdirectory hidden multiple><button onclick="pick.click()">选择文件</button>　<button onclick="dir.click()">选择文件夹</button></section>
 <section><h3>01　材质与输出尺寸</h3><div id=list>等待导入 BaseColor、Metallic、Normal、Roughness</div>
 <small>右侧为输出 DDS 名前缀。未匹配的材质默认跳过，填写前缀后可勾选。</small></section>
 <section><h3>02　BLK 多选与贴图绑定　<small id=total></small></h3>
-<div class=flex><input id=vehicle placeholder="搜索载具或输入 ID" list=catalog><datalist id=catalog></datalist><button id=add>添加载具</button><button id=family>全选 F-104（11 架）</button><input type=file id=extraBlk multiple hidden accept=".blk"><button onclick="document.getElementById('extraBlk').click()">追加 BLK</button><button id=clear>清空</button></div>
-<div id="choices"></div><small id="hits"></small><p>展开载具，左侧填写游戏原资源前缀（多个用逗号隔开），右侧选择共用的 DDS 组。自动配对 _c 和 _n。推测前缀请在游戏内验证。</p>
+<div class=flex><input type=search id=vehicle aria-label="搜索载具" placeholder="搜索名称、ID 或国家，多个关键词用逗号分隔，如 F-104, F-14"></div>
+<div class="flex tools"><button id=allMatches>全选搜索结果</button><button id=review>查看待添加</button><button id=resetPicked>清空勾选</button><button id=batch>批量添加（0）</button></div>
+<div id="choices"></div><small id="hits"></small><small id=notice role=status></small>
+<div class="flex tools"><input id=manualID placeholder="自定义载具 ID"><button id=add>添加 ID</button><input type=file id=extraBlk multiple hidden accept=".blk"><button onclick="document.getElementById('extraBlk').click()">追加 BLK</button><button id=clear>移除全部已添加</button></div>
+<p>展开载具，左侧填写游戏原资源前缀（多个用逗号隔开），右侧选择共用的 DDS 组。自动配对 _c 和 _n。推测前缀请在游戏内验证。</p>
 <small>导入新贴图会保留手动选择并重置贴图绑定。追加模板会重新读取同名载具的映射。只打包实际引用的贴图。仅解析 _c / _n 前缀，不复制其他规则。已有 DDS 原样打包，和 PNG 同名时优先使用 PNG。</small>
 <div id=bindings></div><br><button id=preview>查看 BLK</button><dialog id=dialog><button onclick="this.parentElement.close()">关闭</button><pre id=codes></pre></dialog></section>
 <section><h3>03　涂装包设置</h3><div class=flex><label>目录名<input id=folder value="calstone_light_o_f-104s_cb"></label><label style="max-width:140px">金属度中间调<input id=gamma type=number step=.01 min=.01 max=9.99 value=0.70></label></div>
@@ -102,7 +105,7 @@ let syncing=false
 function invalidate(){save.hidden=true;$('disk').hidden=true}
 function sync(){
  if(syncing)return
- syncing=true;invalidate()
+ syncing=true;invalidate();$('notice').textContent=''
  let options=rows.map((r,i)=>r.on.checked?i:null).filter(i=>i!==null)
  let body=options.find(i=>/(_|^)body$/i.test(rows[i].id))??options.find(i=>!rows[i].extra)??options[0]
  $('bindings').replaceChildren()
@@ -152,6 +155,7 @@ function addVehicle(id){
 }
 function extra(k){return /dispenser|dipense|pylon|missile|aim[_-]?9|_9j$|^9j$/i.test(k)}
 function plan(){
+ if(pending.size)throw Error('还有 '+pending.size+' 个载具待添加，请先点击批量添加或清空勾选')
  let used=new Set(),blks=[]
  if(!vehicles.size)throw Error('请先添加载具')
  for(let [id,model] of vehicles){
@@ -170,8 +174,7 @@ function plan(){
  }
  return {used,blks}
 }
-$('add').onclick=()=>{try{addVehicle(vehicle.value);vehicle.value='';sync()}catch(e){msg(e.message)}}
-$('family').onclick=()=>{for(let k of libraryRows)if(k[0].startsWith('f-104'))addVehicle(k[0]);sync()}
+$('add').onclick=()=>{try{addVehicle($('manualID').value);$('manualID').value='';sync()}catch(e){msg(e.message)}}
 $('clear').onclick=()=>{vehicles.clear();sync()}
 $('preview').onclick=()=>{try{$('codes').textContent=plan().blks.map(([id,t])=>id+'.blk\n'+t).join('\n');$('dialog').showModal()}catch(e){msg(e.message)}}
 $('extraBlk').onchange=async e=>{try{for(let f of e.target.files){await readBlk(f);let id=f.name.slice(0,-4);vehicles.delete(id);addVehicle(id)}sync()}catch(err){msg(err.message)}e.target.value=''}
@@ -181,22 +184,58 @@ async function readBlk(a){
  if(!found.length)return
  templates.set(id,[...new Set([...keys,...found])]);return found[0]
 }
-const libraryRows=library;for(let [id,name,country] of libraryRows)$('catalog').append(new Option(name+' · '+country,id))
-
+const pending=new Set()
+let reviewing=false, results=[]
+const normID=s=>s.toLowerCase().replace(/[ ._-]/g,'')
+const database=library.map(([id,name,nation])=>({id,name,nation,tokens:[id,name,nation].map(normID)}))
+function updateBatch(){
+ $('batch').textContent='批量添加（'+pending.size+'）'
+ $('batch').disabled=!pending.size
+ $('review').textContent=reviewing?'返回搜索':'查看待添加'
+ $('review').disabled=!pending.size&&!reviewing
+ $('resetPicked').disabled=!pending.size
+ let all=results.length>0&&results.every(id=>pending.has(id))
+ $('allMatches').disabled=!results.length||reviewing
+ $('allMatches').textContent=all?'取消本次全选':'全选搜索结果（'+results.length+'）'
+}
 function drawChoices(){
- let q=vehicle.value.trim().toLowerCase().replace(/[ _-]/g,''),box=$('choices')
- let items=libraryRows.filter(([id,name,nation])=>q?[id,name,nation].some(v=>v.toLowerCase().replace(/[ _-]/g,'').includes(q)):id.startsWith('f-104'))
- let scroll=box.scrollTop;box.replaceChildren()
- for(let [id,name,nation] of items.slice(0,80)){
+ let q=vehicle.value.trim().replace(/\.blk$/i,'').split(/[,，;；\n]+/).map(normID).filter(Boolean)
+ let added=new Set([...vehicles.keys()].map(id=>id.toLowerCase()))
+ for(let id of pending)if(added.has(id))pending.delete(id)
+ if(!pending.size)reviewing=false
+ let items=database.filter(r=>reviewing?pending.has(r.id):q.length?q.some(k=>r.tokens.some(v=>v.includes(k))):r.id.startsWith('f-104'))
+ let box=$('choices'),scroll=box.scrollTop
+ box.replaceChildren();results=[]
+ for(let {id,name,nation} of items){
  let line=document.createElement('label'),tick=document.createElement('input'),caption=document.createElement('span'),small=document.createElement('small')
- tick.type='checkbox';tick.checked=vehicles.has(id)
- tick.onchange=()=>{if(tick.checked)addVehicle(id);else vehicles.delete(id);sync()}
- caption.textContent=name+' · '+nation;small.textContent=id+'.blk';caption.append(small);line.append(tick,caption);box.append(line)
+ let exists=added.has(id)
+ if(!exists)results.push(id)
+ tick.type='checkbox';tick.checked=exists||pending.has(id);tick.disabled=exists
+ tick.onchange=()=>{
+ if(tick.checked)pending.add(id);else pending.delete(id)
+ if(reviewing)drawChoices();else updateBatch()
+ }
+ caption.textContent=name+' · '+nation;small.textContent=id+'.blk'+(exists?' · 已添加':'')
+ caption.append(small);line.append(tick,caption);box.append(line)
  }
  box.scrollTop=scroll
- $('hits').textContent=q?'匹配 '+items.length+' 个载具，最多显示 80 个。清空搜索恢复 F-104 列表。':'默认展示 F-104 系列。搜索其他型号可跨系列勾选。'
+ $('hits').textContent=reviewing?'待添加列表 · 取消勾选即可移除':(q.length?'匹配 '+items.length+' 个，已添加 '+(items.length-results.length)+' 个。':'默认显示 F-104 系列。')+' 切换搜索词会保留勾选，已添加的载具可在下方移除。'
+ updateBatch()
 }
-vehicle.oninput=drawChoices
+vehicle.oninput=()=>{reviewing=false;$('choices').scrollTop=0;drawChoices()}
+$('review').onclick=()=>{reviewing=!reviewing;$('choices').scrollTop=0;drawChoices()}
+$('allMatches').onclick=()=>{
+ let all=results.every(id=>pending.has(id))
+ for(let id of results)if(all)pending.delete(id);else pending.add(id)
+ drawChoices()
+}
+$('resetPicked').onclick=()=>{pending.clear();drawChoices()}
+$('batch').onclick=()=>{
+ let n=pending.size
+ for(let id of pending)if(!vehicles.has(id))vehicles.set(id,{links:{}})
+ pending.clear();reviewing=false;sync()
+ $('notice').textContent='本次添加 '+n+' 个 BLK，合计 '+vehicles.size+' 个。'
+}
 sync()
 async function unpack(file){
  let b=await file.arrayBuffer(),v=new DataView(b),u=i=>v.getUint16(i,true),d=i=>v.getUint32(i,true),i=b.byteLength-22,all=[]
@@ -245,7 +284,7 @@ async function load(files){
  rows.push({maps,on,out,res,id,extra:extra(id)});list.append(el)}
  if(!rows.length)throw Error('未找到 PNG 或成对的 DDS')
  if(!vehicles.size)for(let id of templates.keys())addVehicle(id)
- if(!vehicles.size)addVehicle('f-104s_cb')
+ if(!vehicles.size&&!pending.size)addVehicle('f-104s_cb')
  sync()
  msg('已识别 '+rows.length+' 组，默认选中 '+count+' 组');go.disabled=false
  }catch(e){msg(e.message)}finally{running=false}
