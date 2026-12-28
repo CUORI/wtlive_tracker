@@ -4,7 +4,7 @@ const wtCoverage={
     "中国": "J-11、J-11A、J-11B"
   },
   "1157663": {
-    "瑞典": "Strv 121、Strv 121B、Leopard 2A4（芬兰）",
+    "瑞典": "Strv 121、Strv 121B（Christian II）、Leopard 2A4（芬兰）",
     "法国": "Leopard 2A4NL、Leopard 2A4 OTCo（荷兰）",
     "意大利": "Leopard 2A4（匈牙利）",
     "德国": "Leopard 2A4、Leopard 2A4 PzBtl 123"
@@ -28,7 +28,7 @@ const wtCoverage={
   },
   "1184927": {
     "苏联": "T-90A",
-    "英国": "T-90S Bhishma（毗湿摩）"
+    "英国": "T-90S Bhishma TWMP（毗湿摩）"
   }
 }
 function techTrees(id,m){
