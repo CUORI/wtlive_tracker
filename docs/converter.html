@@ -27,7 +27,7 @@ header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:
 <div class="flex tools"><input id=manualID placeholder="自定义载具 ID"><button id=add>添加 ID</button><input type=file id=extraBlk multiple hidden accept=".blk"><button onclick="document.getElementById('extraBlk').click()">追加 BLK</button><button id=clear>移除全部已添加</button></div>
 <h3>BLK 贴图映射</h3>
 <p>每个 BLK 对应一辆载具。左边填游戏原贴图的名称前缀，右边选你制作的替换贴图。每条规则同时替换颜色图（_c）和材质图（_n）。</p>
-<small>复制后在另一辆载具上粘贴，会覆盖它的映射，保留 BLK 文件名。只复制当前生效的规则，可撤销上一次粘贴。</small>
+<small>只粘贴右侧的贴图选择，保留左侧原贴图前缀。主贴图对应主贴图，附件按名称匹配。未匹配的规则保持原样，可撤销上一次粘贴。</small>
 <div class="flex clipbar"><span id=clipLabel role=status>尚未复制映射</span><button id=pasteMany disabled>粘贴到勾选载具</button><button id=undoPaste disabled>撤销粘贴</button></div>
 <div class=flex><button id=mark>全选载具</button><button id=none>取消选择</button><span id=marked></span></div>
 <details><summary>批量修改单条规则</summary><div class=flex><input id=srcKey placeholder="原资源前缀，可用逗号分隔"><select id=dest aria-label="批量输出贴图"></select><button id=applyMap>应用到勾选载具</button></div>
@@ -136,8 +136,16 @@ function validRules(ls){
 function copyRules(id){
  let rules=activeRules(vehicles.get(id)),err=validRules(rules)
  if(err){$('mapInfo').textContent=err;return}
- copied={id,rules:cloneMap(rules)}
+ copied={id,rules:cloneMap(rules),roles:rules.map(l=>ruleRoles(id,l))}
  $('mapInfo').textContent='';sync()
+}
+function ruleRoles(id,l){
+ let base=id.replaceAll('-','_').toLowerCase()
+ return l.key.map(k=>{
+ let name=k.toLowerCase()
+ if(name===base||l.primary&&l.key.length===1)return '@body'
+ return name.startsWith(base+'_')?'@part:'+name.slice(base.length+1):name
+ })
 }
 function pasteRules(ids){
  if(!copied)return
@@ -145,18 +153,26 @@ function pasteRules(ids){
  if(err){$('mapInfo').textContent=err+'，请重新复制';return}
  let targets=ids.filter(id=>id!==copied.id&&vehicles.has(id))
  if(!targets.length)return
- undoState=targets.map(id=>{
- let m=vehicles.get(id),old={id,m,links:cloneMap(m.links),source:m.source}
- m.links={};m.source=copied.id
- for(let rule of copied.rules)m.links['custom'+serial++]=cloneMap(rule)
+ let changes=[],skipped=0,matched=0
+ for(let id of targets){
+ let m=vehicles.get(id)
  if(targets.length===1)m.open=true
- return old
- })
- sync();$('mapInfo').textContent='已从 '+copied.id+'.blk 粘贴到 '+(targets.length===1?targets[0]+'.blk':targets.length+' 个 BLK')
+ for(let link of activeRules(m)){
+ let roles=ruleRoles(id,link)
+ let picks=roles.map(role=>copied.roles.flatMap((list,i)=>list.includes(role)?[copied.rules[i].to]:[]))
+ let choices=new Set(picks.flat())
+ if(!roles.length||picks.some(a=>!a.length)||choices.size!==1){skipped++;continue}
+ matched++
+ let [to]=choices
+ if(link.to!==to){changes.push({id,m,link,old:link.to,to});link.to=to}
+ }
+ }
+ if(changes.length)undoState=changes
+ sync();$('mapInfo').textContent='匹配 '+matched+' 条，更新 '+changes.length+' 条贴图选择，跳过 '+skipped+' 条。原贴图前缀保持不变。'
 }
 $('pasteMany').onclick=()=>pasteRules([...vehicles.keys()].filter(id=>vehicles.get(id).mark))
 $('undoPaste').onclick=()=>{
- for(let {id,m,links,source} of undoState)if(vehicles.get(id)===m){m.links=links;m.source=source}
+ for(let {id,m,link,old,to} of undoState)if(vehicles.get(id)===m&&link.to===to)link.to=old
  undoState=[];sync();$('mapInfo').textContent='已撤销粘贴'
 }
 function node(tag,txt,cls){let el=document.createElement(tag);el.textContent=txt||'';el.className=cls||'';return el}
@@ -178,25 +194,25 @@ function sync(){
  copy.onclick=e=>{e.preventDefault();copyRules(id)}
  paste.onclick=e=>{e.preventDefault();pasteRules([id])}
  paste.disabled=!copied||copied.id===id
- paste.title=copied?'覆盖为 '+copied.id+'.blk 的规则':'请先复制其他载具的映射'
+ paste.title=copied?'仅套用右侧贴图选择，来自 '+copied.id+'.blk 的规则':'请先复制其他载具的映射'
  summary.append(check,label,copy,paste,remove);box.append(summary,status);remove.textContent='移除载具';remove.className='delete'
  remove.onclick=e=>{e.preventDefault();vehicles.delete(id);sync()}
  box.ontoggle=()=>model.open=box.open
  function title(){
  let rules=activeRules(model)
  label.textContent=id+'.blk'
- status.textContent=(model.source?'复制自 '+model.source+'.blk':known.includes(main)?'来自 BLK':'默认前缀由载具 ID 推测')+' · '+rules.length+' 条映射'+(!rules.length?' · 请添加规则':'')
+ status.textContent=(known.includes(main)?'来自 BLK':'默认前缀由载具 ID 推测')+' · '+rules.length+' 条映射'+(!rules.length?' · 请添加规则':'')
  copy.disabled=!rules.length
  }
  for(let i of [...options,...Object.keys(model.links).filter(k=>k.startsWith('custom'))]){
  let custom=String(i).startsWith('custom')
  let row=rows[i]||{out:{value:''},id:'附加映射'},prefix=row.out.value.trim(),primary=i===body&&!row.extra
- if(!model.links[i]&&model.source)continue
+
  if(!model.links[i]){
  let same=options.find(j=>rows[j].out.value===main)
  let aliases=[main]
  let use=!primary&&(prefix===main||!row.extra&&row.maps.dds)?'':known.includes(prefix)||vehicles.size===1?String(i):''
- model.links[i]={key:primary?aliases:[prefix],to:primary?String(same??i):use}
+ model.links[i]={primary,key:primary?aliases:[prefix],to:primary?String(same??i):use}
  }
  let link=model.links[i]
  if(!custom&&!options.includes(+link.to))link.to=''
