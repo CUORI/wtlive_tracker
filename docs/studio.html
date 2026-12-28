@@ -4,7 +4,7 @@
 </style>
 <nav><a href="./index.html">← CUORI　/　追踪站</a><a href="#radar">选题雷达</a><a href="#map">涂装地图</a><a href="#unit">联队档案</a><a href="./converter.html?v=34">贴图转换 ↗</a></nav>
 <div id=flag role=status onclick="this.textContent=''"></div><main></main>
-<script src="./coverage.js?v=1"></script><script>
+<script src="./coverage.js?v=world28"></script><script>
 const $=s=>document.querySelector(s),main=$('main'),e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say=t=>$('#flag').textContent=t,
 opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+e(x)+'</option>').join(''),uniq=a=>[...new Set(a.filter(Boolean))],post=id=>'https://live.warthunder.com/post/'+id+'/en/',link=(url,t)=>'<a target="_blank" rel="noopener" href="'+e(url)+'">'+e(t)+' ↗</a>'
 let meta={},stamp='正在读取作品库',country='',series='',base='cuori.studio.1',state=JSON.parse(localStorage.getItem(base)||'null')||{stats:[],audit:{},units:[{team:'Tracen Air Force',number:'537',pilot:'金镇之光 · Calstone Light O',plane:'F-104S TAF',story:'新潟直线竞速纪念机。机腹以五段计时记录千米赛程，机号取自 53.7 秒。',id:''}]}
