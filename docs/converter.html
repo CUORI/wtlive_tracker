@@ -1,16 +1,21 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CUORI / WT Skin Converter</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101821;color:#eef2f7;font:15px/1.6 system-ui}main{max-width:990px;margin:auto;padding:5vh 24px}header,.row,.flex{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;color:#ecc883;font:700 14px monospace;letter-spacing:2px}h1{font-size:34px;margin:32px 0 4px}p,small,label{color:#abbccc}section{background:#192532;padding:24px;border:1px solid #304052;border-radius:14px;margin:20px 0}#drop{border:1px dashed #719ab3;text-align:center;padding:32px;background:linear-gradient(110deg,#172737,#203449)}button,a,input,select{font:inherit;color:white;background:#101b25;border:1px solid #45576b;border-radius:7px;padding:9px 13px;max-width:100%}button,a{cursor:pointer;font-weight:650;text-decoration:none}button:hover{border-color:#ffd98e}#go,a{background:#ecc883;color:#131c27}button:disabled{opacity:.5;cursor:default}.row{border-top:1px solid #354453;padding:13px 0}.row span,label{flex:1;min-width:110px;overflow-wrap:anywhere}.row input[type=text]{width:36%}input[type=checkbox]{accent-color:#ebc078;width:19px;height:19px}label input{display:block;width:100%}#status{color:#ffd995}h3{margin:0 0 16px}code{color:#8fd6cf}progress{width:100%;accent-color:#ecc883}footer{font-size:13px;color:#94abbb}
-header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} </style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a></nav><span>CUoRI　/　SKIN TOOLS</span></header>
+header a{background:none;border:0;padding:0;color:#94c8f7;letter-spacing:0;font:600 14px system-ui}header a:hover{text-decoration:underline}header{padding-bottom:20px;border-bottom:1px solid #304052}#drop{overflow-wrap:anywhere}@media(max-width:600px){main{padding:20px 14px}section{padding:16px}.row input[type=text]{width:100%}.row span{min-width:70%}h1{font-size:28px}} summary{cursor:pointer;padding:10px 0;overflow-wrap:anywhere}summary button{margin-left:15px;padding:3px 9px}details{border-bottom:1px solid #364556}details input,details select{flex:1;min-width:0}dialog{background:#152233;color:#eee;border:1px solid #526477;max-width:94%;max-height:80vh}pre{white-space:pre-wrap;overflow-wrap:anywhere}details summary span{font-size:14px;color:#9dd9d0} @media(max-width:600px){details input,details select{flex-basis:100%}}</style><main><header><nav><a href="./index.html">← WT Live</a>　<a href="./design.html">涂装设计</a>　<a href="./showroom.html">载具展厅</a></nav><span>CUoRI　/　SKIN TOOLS</span></header>
 <h1>战雷贴图转换</h1>Substance Painter　→　DDS + BLK
-<section id=drop><h3>拖入 ZIP 或一组 PNG 贴图</h3><p>仅在本机处理，自动按材质名分组。支持整个导出目录，默认使用 F-104S TAF 预设。</p>
-<input type=file id=pick multiple hidden accept=".zip,.png,.blk"><input type=file id=dir webkitdirectory hidden multiple><button onclick="pick.click()">选择文件</button>　<button onclick="dir.click()">选择文件夹</button></section>
+<section id=drop><h3>拖入 ZIP、PNG 或已制作的 DDS 对</h3><p>仅在本机处理，自动按材质名分组。支持整个导出目录，默认使用 F-104S TAF 预设。</p>
+<input type=file id=pick multiple hidden accept=".zip,.png,.dds,.blk"><input type=file id=dir webkitdirectory hidden multiple><button onclick="pick.click()">选择文件</button>　<button onclick="dir.click()">选择文件夹</button></section>
 <section><h3>01　材质与输出尺寸</h3><div id=list>等待导入 BaseColor、Metallic、Normal、Roughness</div>
-<small>右侧为游戏贴图名前缀。未匹配的材质默认跳过，填写前缀后可勾选。</small></section>
-<section><h3>02　涂装包设置</h3><div class=flex><label>目录名<input id=folder value="calstone_light_o_f-104s_cb"></label><label>载具 ID（BLK 文件名）<input id=vehicle value="f-104s_cb"></label><label style="max-width:140px">金属度中间调<input id=gamma type=number step=.01 min=.01 max=9.99 value=0.70></label></div>
+<small>右侧为输出 DDS 名前缀。未匹配的材质默认跳过，填写前缀后可勾选。</small></section>
+<section><h3>02　载具与贴图绑定　<small id=total></small></h3>
+<div class=flex><input id=vehicle placeholder="搜索载具或输入 ID" list=catalog><datalist id=catalog></datalist><button id=add>添加载具</button><button id=family>加入 F-104 全系</button><input type=file id=extraBlk multiple hidden accept=".blk"><button onclick="document.getElementById('extraBlk').click()">追加 BLK</button><button id=clear>清空</button></div>
+<p>展开载具，左侧填写游戏原资源前缀（多个用逗号隔开），右侧选择共用的 DDS 组。自动配对 _c 和 _n。推测前缀请在游戏内验证。</p>
+<small>导入新贴图会重置绑定。追加模板会重新读取同名载具的映射。只打包实际引用的贴图。仅解析 _c / _n 前缀，不复制其他规则。已有 DDS 原样打包，和 PNG 同名时优先使用 PNG。</small>
+<div id=bindings></div><br><button id=preview>查看 BLK</button><dialog id=dialog><button onclick="this.parentElement.close()">关闭</button><pre id=codes></pre></dialog></section>
+<section><h3>03　涂装包设置</h3><div class=flex><label>目录名<input id=folder value="calstone_light_o_f-104s_cb"></label><label style="max-width:140px">金属度中间调<input id=gamma type=number step=.01 min=.01 max=9.99 value=0.70></label></div>
 <p><code>_c</code>　BaseColor<br><code>_n</code>　R 金属度色阶　·　G 反相 Normal G　·　B 反相粗糙度　·　A Normal R</p>
 <small>DXT5 / BC3　·　完整 Mipmap　·　按勾选项重建 replace_tex，原 BLK 的其他规则不会复制。</small></section>
-<div class=flex><button id=go disabled>转换并打包</button><a id=save hidden>下载 ZIP</a><button id="disk" hidden>另存为 ZIP</button><span id=status>等待文件</span></div><p><progress hidden id=bar></progress></p><footer>CUORI　/　浏览器本地转换　·　建议使用桌面 Chrome 或 Edge　·　PNG 输入，ZIP 支持 Store / Deflate</footer></main>
+<div class=flex><button id=go disabled>转换并打包</button><a id=save hidden>下载 ZIP</a><button id="disk" hidden>另存为 ZIP</button><span id=status>等待文件</span></div><p><progress hidden id=bar></progress></p><footer>CUORI　/　浏览器本地转换　·　建议使用桌面 Chrome 或 Edge　·　PNG / DDS 输入，ZIP 支持 Store / Deflate</footer></main>
 <script type=text/plain id=worker>
 const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i})
 function crc(a){let c=-1;for(let n of a)c=crcTable[(c^n)&255]^(c>>>8);return ~c}
@@ -65,13 +70,14 @@ async function render(f,n){
  let c=new OffscreenCanvas(n,n),ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(b,0,0,n,n);b.close()
  let p=ctx.getImageData(0,0,n,n).data;c.width=1;return p
 }
-onmessage=async({data:{rows,gamma,folder,blk}})=>{
+onmessage=async({data:{rows,gamma,folder,blks}})=>{
  try{
- let files=[],lines=['name:t="user"'],lut=Uint8Array.from({length:256},(_,i)=>Math.round(255*(i/255)**(1/gamma)))
+ let files=[],lut=Uint8Array.from({length:256},(_,i)=>Math.round(255*(i/255)**(1/gamma)))
  for(let {maps,n,id} of rows){
  for(let type of ['c','n']){
  let key=id+'_'+type,filename=key+'.dds'
- postMessage({msg:key+'  ·  '+n+' px'})
+ postMessage({msg:key+(maps.dds?' · DDS': '  ·  '+n+' px')})
+ if(maps.dds){files.push([folder+'/'+filename,new Uint8Array(await maps[type].arrayBuffer())]);continue}
  let a=await render(type=='c'?maps.basecolor:maps.normal,n)
  if(type=='n'){
  for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i+1]=255-a[i+1]}
@@ -81,16 +87,101 @@ onmessage=async({data:{rows,gamma,folder,blk}})=>{
  for(let i=0;i<a.length;i+=4)a[i+2]=255-m[i]
  }
  files.push([folder+'/'+filename,dds(a,n)])
- lines.push('replace_tex{\r\n  from:t="'+key+'*"\r\n  to:t="'+filename+'"\r\n}')
  }}
- files.push([folder+'/'+blk+'.blk',new TextEncoder().encode(lines.join('\r\n\r\n'))])
+ for(let [blk,code] of blks)files.push([folder+'/'+blk+'.blk',new TextEncoder().encode(code)])
  postMessage({file:zip(files)})
  }catch(e){postMessage({err:e.message})}
 }
-</script><script>
+</script><script src="./vehicles.js"></script><script>
 const [pick,dir,drop,go,save,list,vehicle,folder,gamma,bar,worker]="pick dir drop go save list vehicle folder gamma bar worker".split(" ").map(k=>document.getElementById(k))
 const $=id=>document.getElementById(id),msg=t=>$('status').textContent=t
 let rows=[],running=false
+const vehicles=new Map(),templates=new Map(),safe=/^[a-z0-9_.-]+$/i
+let syncing=false
+function invalidate(){save.hidden=true;$('disk').hidden=true}
+function sync(){
+ if(syncing)return
+ syncing=true;invalidate()
+ let options=rows.map((r,i)=>r.on.checked?i:null).filter(i=>i!==null)
+ let body=options.find(i=>/(_|^)body$/i.test(rows[i].id))??options.find(i=>!rows[i].extra)??options[0]
+ $('bindings').replaceChildren()
+ for(let [id,model] of vehicles){
+ let box=document.createElement('details');box.open=vehicles.size<4||model.open
+ let summary=document.createElement('summary'),remove=document.createElement('button')
+ let known=templates.get(id)||[],guess=id.replaceAll('-','_')
+ let main=known.find(k=>k===guess)||known.find(k=>!extra(k))||guess
+ let label=document.createElement('span')
+ summary.append(label,remove);box.append(summary);remove.textContent='移除'
+ remove.onclick=e=>{e.preventDefault();vehicles.delete(id);sync()}
+ box.ontoggle=()=>model.open=box.open
+ function title(){label.textContent=id+'.blk  ·  '+(known.includes(main)?'来自 BLK':id=='f-104s_cb'?'TAF 样包':'推测前缀')+'  ·  '+options.filter(i=>model.links[i]?.to!=='').map(i=>rows[+model.links[i].to]?.out.value).join(' / ')}
+ for(let i of options){
+ let row=rows[i],prefix=row.out.value.trim(),primary=i===body&&!row.extra
+ if(!model.links[i]){
+ let same=options.find(j=>rows[j].out.value===main)
+ let aliases=[main]
+ if(primary&&!known.includes(main)&&id.startsWith('f-104')){
+ if(/_(china|italy|belgium|asa)$/.test(id))aliases.push(main.slice(0,main.lastIndexOf('_')))
+ if(id==='f-104j')aliases.push('f_104g')
+ if(id==='f-104c')aliases.push('f_104a')
+ }
+ let use=!primary&&(prefix===main||!row.extra&&row.maps.dds)?'':known.includes(prefix)||vehicles.size===1?String(i):''
+ model.links[i]={key:primary?aliases:[prefix],to:primary?String(same??i):use}
+ }
+ let link=model.links[i]
+ if(!options.includes(+link.to))link.to=''
+ let line=document.createElement('div');line.className='row';line.title=row.id
+ let from=document.createElement('input'),to=document.createElement('select')
+ from.value=link.key.join(', ');from.placeholder='原贴图前缀';from.setAttribute('aria-label',id+' 原始资源名')
+ to.add(new Option('不替换',''))
+ for(let j of options)to.add(new Option(rows[j].out.value+'  ·  '+rows[j].id,j))
+ to.value=link.to;from.disabled=!to.value
+ from.oninput=()=>{link.key=from.value.split(/[,，]/).map(x=>x.trim());invalidate()}
+ to.onchange=()=>{link.to=to.value;from.disabled=!to.value;title();invalidate()}
+ line.append(from,' → ',to);box.append(line)
+ }
+ title();$('bindings').append(box)
+ }
+ $('total').textContent=vehicles.size+' 个 BLK';syncing=false
+}
+function addVehicle(id){
+ id=id.trim().replace(/\.blk$/i,'')
+ if(!safe.test(id)||id==='.'||id==='..')throw Error('请填写载具 ID')
+ if(![...vehicles.keys()].some(k=>k.toLowerCase()===id.toLowerCase()))vehicles.set(id,{links:{}})
+}
+function extra(k){return /dispenser|dipense|pylon|missile|aim[_-]?9|_9j$|^9j$/i.test(k)}
+function plan(){
+ let used=new Set(),blks=[]
+ if(!vehicles.size)throw Error('请先添加载具')
+ for(let [id,model] of vehicles){
+ let seen=new Set(),lines=['name:t="user"']
+ for(let [i,l] of Object.entries(model.links)){
+ if(!rows[i].on.checked||l.to==='')continue
+ let r=rows[+l.to];if(!r?.on.checked)throw Error('请重新选择贴图')
+ used.add(r)
+ for(let k of l.key){
+ if(!safe.test(k)||seen.has(k.toLowerCase()))throw Error(id+' 存在空白、非法或重复的前缀 '+k)
+ seen.add(k.toLowerCase())
+ for(let c of ['c','n'])lines.push('replace_tex{\r\n  from:t="'+k+'_'+c+'*"\r\n  to:t="'+r.out.value.trim()+'_'+c+'.dds"\r\n}')
+ }}
+ if(!seen.size)throw Error(id+' 没有选择贴图')
+ blks.push([id,lines.join('\r\n\r\n')+'\r\n'])
+ }
+ return {used,blks}
+}
+$('add').onclick=()=>{try{addVehicle(vehicle.value);vehicle.value='';sync()}catch(e){msg(e.message)}}
+$('family').onclick=()=>{for(let k of libraryRows)if(k[0].startsWith('f-104'))addVehicle(k[0]);sync()}
+$('clear').onclick=()=>{vehicles.clear();sync()}
+$('preview').onclick=()=>{try{$('codes').textContent=plan().blks.map(([id,t])=>id+'.blk\n'+t).join('\n');$('dialog').showModal()}catch(e){msg(e.message)}}
+$('extraBlk').onchange=async e=>{try{for(let f of e.target.files){await readBlk(f);let id=f.name.slice(0,-4);vehicles.delete(id);addVehicle(id)}sync()}catch(err){msg(err.message)}e.target.value=''}
+async function readBlk(a){
+ let id=a.name.slice(0,-4),keys=templates.get(id)||[]
+ let found=[...(await a.text()).matchAll(/from:t\s*=\s*"([\w.-]+)_[cn]\*?"/ig)].map(m=>m[1])
+ if(!found.length)return
+ templates.set(id,[...new Set([...keys,...found])]);return found[0]
+}
+const libraryRows=typeof library==='undefined'?[['f-104s_cb','F-104S TAF','Italy']]:library;for(let [id,name,country] of libraryRows)$('catalog').append(new Option(name+' · '+country,id))
+
 async function unpack(file){
  let b=await file.arrayBuffer(),v=new DataView(b),u=i=>v.getUint16(i,true),d=i=>v.getUint32(i,true),i=b.byteLength-22,all=[]
  while(i>=0&&d(i)!=0x06054b50)i--
@@ -100,7 +191,7 @@ async function unpack(file){
  if(d(p)!=0x02014b50)throw Error('不支持该 ZIP 格式')
  let name=new TextDecoder().decode(b.slice(p+46,p+46+u(p+28))),o=d(p+42),m=u(p+10),size=d(p+20),raw=d(p+24)
  p+=46+u(p+28)+u(p+30)+u(p+32)
- if(!/\.(png|blk)$/i.test(name)||name.includes('__MACOSX'))continue
+ if(!/\.(png|blk|dds)$/i.test(name)||name.includes('__MACOSX'))continue
  if((total+=raw)>1200000000||![0,8].includes(m))throw Error('请解压后选择文件夹')
  let at=o+30+u(o+26)+u(o+28),blob=new Blob([b.slice(at,at+size)])
  if(m)blob=await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()
@@ -108,36 +199,46 @@ async function unpack(file){
  }return all
 }
 async function load(files){
+ if(!files.length)return
  if(running)return
  running=true;go.disabled=true;save.hidden=true;$('disk').hidden=true;list.replaceChildren();rows=[];msg('正在识别材质…')
  try{
- let groups=new Map(),prefix='',count=0
+ let groups=new Map(),ddsPairs=new Map(),prefix='',count=0;templates.clear();vehicles.clear();sync()
  for(let f of files)for(let a of /\.zip$/i.test(f.name)?await unpack(f):[f]){
  if(/\.blk$/i.test(a.name)){
- let match=(await a.text()).match(/from:t\s*=\s*"([\w.-]+)_c\*"/i)
- if(match&&!prefix){prefix=match[1];vehicle.value=a.name.slice(0,-4)}
+ let match=await readBlk(a)
+ if(match&&!prefix&&!extra(match))prefix=match
  continue}
+ let pair=a.name.match(/^([\w.-]+)_([cn])\.dds$/i)
+ if(pair){let k=pair[1],obj=ddsPairs.get(k)||{dds:true};obj[pair[2].toLowerCase()]=a;ddsPairs.set(k,obj);continue}
  let m=a.name.match(/^(.+)[_ .-](base[ _]?color|color|metallic|roughness|normal)\.png$/i)
  if(!m)continue
  let id=m[1],key=m[2].toLowerCase().replace(/[ _]/g,'').replace(/^color$/,'basecolor')
  if(!groups.has(id))groups.set(id,{})
  let maps=groups.get(id);if(maps[key])throw Error('重复贴图 '+a.name+'，请仅选择一个导出目录')
  maps[key]=a}
- for(let [id,maps] of groups){
- let target=/(_|^)body$/i.test(id)?prefix||'f_104s_cb':/(dipense|dispenser)$/i.test(id)?'an_ale_40_dispenser':''
+ for(let [id,maps] of [...groups,...ddsPairs]){
+ if(maps.dds&&rows.some(r=>r.out.value===id))continue
+ let target=maps.dds?id:/(_|^)body$/i.test(id)?prefix||'f_104s_cb':/(dipense|dispenser)$/i.test(id)?'an_ale_40_dispenser':''
  let el=document.createElement('div');el.className='row';el.innerHTML='<input type=checkbox><span></span><input type=text placeholder="填写游戏贴图名前缀"><select><option>2048</option><option>4096</option><option>1024</option></select>'
- let [on,label,out,res]=el.children,missing=['basecolor','metallic','roughness','normal'].filter(k=>!maps[k])
+ let [on,label,out,res]=el.children,missing=(maps.dds?['c','n']:['basecolor','metallic','roughness','normal']).filter(k=>!maps[k])
  label.textContent=id+(missing.length?' 缺少 '+missing.join(', '):'');out.value=target;on.disabled=!!missing.length;on.checked=!!target&&!on.disabled;res.value=target.startsWith('an_ale')?'2048':'4096'
  if(on.checked)count++
- rows.push({maps,on,out,res});list.append(el)}
- if(!rows.length)throw Error('未找到符合命名规则的 PNG')
+ if(maps.dds){res.innerHTML='<option>原 DDS</option>';res.disabled=true}
+ on.onchange=sync;out.onchange=()=>{for(let m of vehicles.values())for(let l of Object.values(m.links))if(l.key[0]===out.dataset.last&&l.to===String(rows.findIndex(x=>x.out===out))&&extra(id))l.key=[out.value.trim()];out.dataset.last=out.value.trim();sync()};out.dataset.last=target
+ rows.push({maps,on,out,res,id,extra:extra(id)});list.append(el)}
+ if(!rows.length)throw Error('未找到 PNG 或成对的 DDS')
+ for(let id of templates.keys())addVehicle(id)
+ if(!vehicles.size)addVehicle('f-104s_cb')
+ sync()
  msg('已识别 '+rows.length+' 组，默认选中 '+count+' 组');go.disabled=false
  }catch(e){msg(e.message)}finally{running=false}
 }
 pick.onchange=dir.onchange=e=>load([...e.target.files]);drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();load([...e.dataTransfer.files])}
 go.onclick=()=>{
- let chosen=rows.filter(r=>r.on.checked).map(r=>({maps:r.maps,n:+r.res.value,id:r.out.value.trim()})),names=chosen.map(r=>r.id)
- if(!chosen.length||new Set(names).size!=names.length||[...names,vehicle.value,folder.value].some(x=>!/^[-A-Za-z0-9_]+$/.test(x))||!gamma.value||!gamma.checkValidity())return msg('检查勾选项、重复前缀、中间调和名称（仅英文、数字、下划线、短横线）')
+ let p;try{p=plan()}catch(e){return msg(e.message)}
+ let chosen=[...p.used].map(r=>({maps:r.maps,n:+r.res.value,id:r.out.value.trim()})),names=chosen.map(r=>r.id)
+ if(!chosen.length||new Set(names.map(n=>n.toLowerCase())).size!=names.length||[...names,folder.value].some(x=>!/^[-A-Za-z0-9_]+$/.test(x))||!gamma.value||!gamma.checkValidity())return msg('检查勾选项、重复前缀、中间调和名称（仅英文、数字、下划线、短横线）')
  let url=URL.createObjectURL(new Blob([worker.textContent],{type:'text/javascript'})),w=new Worker(url)
  let fileName=folder.value+'.zip';running=true;go.disabled=true;save.hidden=true;$('disk').hidden=true;bar.hidden=false;bar.max=chosen.length*2;bar.value=0
  function finish(){w.terminate();URL.revokeObjectURL(url);running=false;go.disabled=false;bar.hidden=true}
@@ -151,6 +252,7 @@ go.onclick=()=>{
  catch(e){msg(e.name==='AbortError'?'已取消保存':'请使用下载 ZIP 按钮或右键链接另存为')}
  }}
  msg('完成 · '+(d.file.size/1048576).toFixed(1)+' MB')}
- w.postMessage({rows:chosen,folder:folder.value,blk:vehicle.value,gamma:+gamma.value})
+ w.postMessage({rows:chosen,folder:folder.value,blks:p.blks,gamma:+gamma.value})
 }
 </script></html>
+
