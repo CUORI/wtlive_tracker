@@ -201,7 +201,7 @@ return
 function drawPage(){chartFns=[];let embedded=['map','unit','radar'].includes(page),convert=page==='converter'
 $('studioPane').hidden=!embedded;$('convertPane').hidden=!convert;$('content').hidden=embedded||convert
 if(convert&&!$('convertPane').hasAttribute('src')){
-let frame=$('convertPane');frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;doc.querySelector('header')?.remove();doc.body.style.background='transparent';doc.querySelector('main').style.padding='0 4px'};frame.src='./converter.html?v=34'
+let frame=$('convertPane');frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;doc.querySelector('header')?.remove();doc.body.style.background='transparent';doc.querySelector('main').style.padding='0 4px'};frame.src='./converter.html?v=35'
 }
 workbench(page,posts||[],D)
 document.querySelectorAll('button.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page?'page':'false'));if(embedded||convert||!D)return;({overview:renderOverview,works:renderWorks,tracker:renderTracker,compare:renderCompare,data:renderData,reports:renderReports}[page]||renderOverview)()}
