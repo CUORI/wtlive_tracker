@@ -724,5 +724,26 @@
     ],
     "published_label": "18 December, 00:02",
     "metadata_checked_at": "2027-01-01T02:48:19+00:00"
+  },
+  "1202791": {
+    "cover": "https://cdn-live.warthunder.com/uploads/f4/ed/da/d10a91f771c0270d3d454f855f869733ba_mq/cover.png",
+    "post_type": "camouflage",
+    "published_label": "3 minutes ago",
+    "published_at": "2027-01-01T04:59:49+00:00",
+    "published_date": "2026-12-31",
+    "tags": [
+      "#anime",
+      "#f104",
+      "#f104a",
+      "#f104c",
+      "#f104g",
+      "#f104s",
+      "#umamusume",
+      "#calstone_light_o"
+    ],
+    "character_en": "Calstone Light O",
+    "vehicle": "following aircraft",
+    "title": "following aircraft · Calstone Light O",
+    "metadata_checked_at": "2027-01-01T05:03:13+00:00"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:49:50+00:00",
+  "generated_at": "2027-01-01T05:03:16+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -27,7 +27,8 @@
     "1163162": "Leclerc S2/SXXI/AZUR · 爱丽速子",
     "1161845": "TAM 2IP · 小栗帽",
     "1146873": "Su-27 / J-11 · 凯茜娅 / 苔丝",
-    "1147396": "RDF/LT · 创升"
+    "1147396": "RDF/LT · 创升",
+    "1202791": "following aircraft · Calstone Light O"
   },
   "latest": {
     "1199941": {
@@ -351,6 +352,18 @@
       "views": "1376",
       "likes": "98",
       "downloads": "466",
+      "comments": "NA",
+      "status": "partial"
+    },
+    "1202791": {
+      "timestamp_utc": "2027-01-01T05:03:13+00:00",
+      "timestamp_est": "2027-01-01T00:03:13-05:00",
+      "time_precision": "second",
+      "post_id": "1202791",
+      "title": "following aircraft · Calstone Light O",
+      "views": "5",
+      "likes": "0",
+      "downloads": "0",
       "comments": "NA",
       "status": "partial"
     }
@@ -5803,6 +5816,18 @@
       "downloads": "466",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-01T05:03:13+00:00",
+      "timestamp_est": "2027-01-01T00:03:13-05:00",
+      "time_precision": "second",
+      "post_id": "1202791",
+      "title": "following aircraft · Calstone Light O",
+      "views": "5",
+      "likes": "0",
+      "downloads": "0",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -6497,6 +6522,17 @@
       "posts": "27",
       "comments": "NA",
       "discovered_posts": "27",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-01T05:03:13+00:00",
+      "timestamp_est": "2027-01-01T00:03:13-05:00",
+      "time_precision": "second",
+      "subscribers": "578",
+      "reputation": "2685",
+      "posts": "28",
+      "comments": "NA",
+      "discovered_posts": "28",
       "status": "partial"
     }
   ],
@@ -7226,41 +7262,38 @@
       ],
       "published_label": "18 December, 00:02",
       "metadata_checked_at": "2027-01-01T02:48:19+00:00"
+    },
+    "1202791": {
+      "cover": "https://cdn-live.warthunder.com/uploads/f4/ed/da/d10a91f771c0270d3d454f855f869733ba_mq/cover.png",
+      "post_type": "camouflage",
+      "published_label": "3 minutes ago",
+      "published_at": "2027-01-01T04:59:49+00:00",
+      "published_date": "2026-12-31",
+      "tags": [
+        "#anime",
+        "#f104",
+        "#f104a",
+        "#f104c",
+        "#f104g",
+        "#f104s",
+        "#umamusume",
+        "#calstone_light_o"
+      ],
+      "character_en": "Calstone Light O",
+      "vehicle": "following aircraft",
+      "title": "following aircraft · Calstone Light O",
+      "metadata_checked_at": "2027-01-01T05:03:13+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 25,
-    "core_success": 25,
+    "attempted": 1,
+    "core_success": 1,
     "failed_post_ids": [],
     "partial_post_ids": [
-      "1199941",
-      "1193259",
-      "1192442",
-      "1191649",
-      "1184927",
-      "1182126",
-      "1179899",
-      "1177445",
-      "1172310",
-      "1170629",
-      "1168724",
-      "1166476",
-      "1165721",
-      "1165268",
-      "1165267",
-      "1164381",
-      "1163800",
-      "1163162",
-      "1162501",
-      "1161845",
-      "1160931",
-      "1159729",
-      "1157663",
-      "1147396",
-      "1146873"
+      "1202791"
     ],
-    "last_valid_post_at": "2027-01-01T02:49:47+00:00"
+    "last_valid_post_at": "2027-01-01T05:03:13+00:00"
   }
 }
