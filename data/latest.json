@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:15:59+00:00",
+  "generated_at": "2027-01-01T18:55:51+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -356,14 +356,14 @@
       "status": "partial"
     },
     "1202791": {
-      "timestamp_utc": "2027-01-01T11:15:49+00:00",
-      "timestamp_est": "2027-01-01T06:15:49-05:00",
+      "timestamp_utc": "2027-01-01T18:55:48+00:00",
+      "timestamp_est": "2027-01-01T13:55:48-05:00",
       "time_precision": "second",
       "post_id": "1202791",
       "title": "following aircraft · Calstone Light O",
-      "views": "68",
-      "likes": "13",
-      "downloads": "16",
+      "views": "100",
+      "likes": "19",
+      "downloads": "26",
       "comments": "NA",
       "status": "partial"
     }
@@ -5864,6 +5864,18 @@
       "downloads": "742",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-01T18:55:48+00:00",
+      "timestamp_est": "2027-01-01T13:55:48-05:00",
+      "time_precision": "second",
+      "post_id": "1202791",
+      "title": "following aircraft · Calstone Light O",
+      "views": "100",
+      "likes": "19",
+      "downloads": "26",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -6577,6 +6589,17 @@
       "time_precision": "second",
       "subscribers": "579",
       "reputation": "2699",
+      "posts": "28",
+      "comments": "NA",
+      "discovered_posts": "28",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-01T18:55:47+00:00",
+      "timestamp_est": "2027-01-01T13:55:47-05:00",
+      "time_precision": "second",
+      "subscribers": "579",
+      "reputation": "2705",
       "posts": "28",
       "comments": "NA",
       "discovered_posts": "28",
@@ -7329,20 +7352,18 @@
       "character_en": "Calstone Light O",
       "vehicle": "following aircraft",
       "title": "following aircraft · Calstone Light O",
-      "metadata_checked_at": "2027-01-01T11:15:49+00:00"
+      "metadata_checked_at": "2027-01-01T18:55:48+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 3,
-    "core_success": 3,
+    "attempted": 1,
+    "core_success": 1,
     "failed_post_ids": [],
     "partial_post_ids": [
-      "1202791",
-      "1179207",
-      "1168159"
+      "1202791"
     ],
-    "last_valid_post_at": "2027-01-01T11:15:56+00:00"
+    "last_valid_post_at": "2027-01-01T18:55:48+00:00"
   }
 }
