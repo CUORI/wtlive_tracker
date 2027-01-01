@@ -454,3 +454,6 @@ timestamp_utc,timestamp_est,time_precision,post_id,title,views,likes,downloads,c
 2027-01-01T02:49:43+00:00,2026-12-31T21:49:43-05:00,second,1147396,RDF/LT · 创升,2619,121,1369,NA,partial
 2027-01-01T02:49:47+00:00,2026-12-31T21:49:47-05:00,second,1146873,Su-27 / J-11 · 凯茜娅 / 苔丝,1376,98,466,NA,partial
 2027-01-01T05:03:13+00:00,2027-01-01T00:03:13-05:00,second,1202791,following aircraft · Calstone Light O,5,0,0,NA,partial
+2027-01-01T11:15:49+00:00,2027-01-01T06:15:49-05:00,second,1202791,following aircraft · Calstone Light O,68,13,16,NA,partial
+2027-01-01T11:15:52+00:00,2027-01-01T06:15:52-05:00,second,1179207,T-80BVM / T-90M Arena · 三角初华 / 纯田真奈,286,20,NA,NA,partial
+2027-01-01T11:15:56+00:00,2027-01-01T06:15:56-05:00,second,1168159,Spitfire Mk IXc · 可畏,1129,109,742,NA,partial
