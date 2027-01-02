@@ -65,3 +65,4 @@ timestamp_utc,timestamp_est,time_precision,subscribers,reputation,posts,comments
 2027-01-01T05:03:13+00:00,2027-01-01T00:03:13-05:00,second,578,2685,28,NA,28,partial
 2027-01-01T11:15:47+00:00,2027-01-01T06:15:47-05:00,second,579,2699,28,NA,28,partial
 2027-01-01T18:55:47+00:00,2027-01-01T13:55:47-05:00,second,579,2705,28,NA,28,partial
+2027-01-02T00:46:56+00:00,2027-01-01T19:46:56-05:00,second,579,2713,28,NA,28,partial
