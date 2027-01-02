@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T07:18:23+00:00",
+  "generated_at": "2027-01-02T14:40:50+00:00",
   "posts": {
     "1199941": "BTR-90 · 明日香",
     "1182126": "MiG-29M · 明星日鞠",
@@ -164,14 +164,14 @@
       "status": "partial"
     },
     "1168159": {
-      "timestamp_utc": "2027-01-01T11:15:56+00:00",
-      "timestamp_est": "2027-01-01T06:15:56-05:00",
+      "timestamp_utc": "2027-01-02T14:40:47+00:00",
+      "timestamp_est": "2027-01-02T09:40:47-05:00",
       "time_precision": "second",
       "post_id": "1168159",
       "title": "Spitfire Mk IXc · 可畏",
-      "views": "1129",
+      "views": "1139",
       "likes": "109",
-      "downloads": "742",
+      "downloads": "745",
       "comments": "NA",
       "status": "partial"
     },
@@ -320,12 +320,12 @@
       "status": "partial"
     },
     "1179207": {
-      "timestamp_utc": "2027-01-01T11:15:52+00:00",
-      "timestamp_est": "2027-01-01T06:15:52-05:00",
+      "timestamp_utc": "2027-01-02T14:40:43+00:00",
+      "timestamp_est": "2027-01-02T09:40:43-05:00",
       "time_precision": "second",
       "post_id": "1179207",
       "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
-      "views": "286",
+      "views": "287",
       "likes": "20",
       "downloads": "NA",
       "comments": "NA",
@@ -356,14 +356,14 @@
       "status": "partial"
     },
     "1202791": {
-      "timestamp_utc": "2027-01-02T07:16:50+00:00",
-      "timestamp_est": "2027-01-02T02:16:50-05:00",
+      "timestamp_utc": "2027-01-02T14:40:39+00:00",
+      "timestamp_est": "2027-01-02T09:40:39-05:00",
       "time_precision": "second",
       "post_id": "1202791",
       "title": "following aircraft · Calstone Light O",
-      "views": "136",
-      "likes": "26",
-      "downloads": "42",
+      "views": "155",
+      "likes": "27",
+      "downloads": "44",
       "comments": "NA",
       "status": "partial"
     }
@@ -6200,6 +6200,42 @@
       "downloads": "466",
       "comments": "NA",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-02T14:40:39+00:00",
+      "timestamp_est": "2027-01-02T09:40:39-05:00",
+      "time_precision": "second",
+      "post_id": "1202791",
+      "title": "following aircraft · Calstone Light O",
+      "views": "155",
+      "likes": "27",
+      "downloads": "44",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-02T14:40:43+00:00",
+      "timestamp_est": "2027-01-02T09:40:43-05:00",
+      "time_precision": "second",
+      "post_id": "1179207",
+      "title": "T-80BVM / T-90M Arena · 三角初华 / 纯田真奈",
+      "views": "287",
+      "likes": "20",
+      "downloads": "NA",
+      "comments": "NA",
+      "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-02T14:40:47+00:00",
+      "timestamp_est": "2027-01-02T09:40:47-05:00",
+      "time_precision": "second",
+      "post_id": "1168159",
+      "title": "Spitfire Mk IXc · 可畏",
+      "views": "1139",
+      "likes": "109",
+      "downloads": "745",
+      "comments": "NA",
+      "status": "partial"
     }
   ],
   "accounts": [
@@ -6950,6 +6986,17 @@
       "comments": "NA",
       "discovered_posts": "28",
       "status": "partial"
+    },
+    {
+      "timestamp_utc": "2027-01-02T14:40:38+00:00",
+      "timestamp_est": "2027-01-02T09:40:38-05:00",
+      "time_precision": "second",
+      "subscribers": "580",
+      "reputation": "2717",
+      "posts": "28",
+      "comments": "NA",
+      "discovered_posts": "28",
+      "status": "partial"
     }
   ],
   "metadata": {
@@ -7348,7 +7395,7 @@
         "#spitfire",
         "#spitfiremkix"
       ],
-      "metadata_checked_at": "2027-01-01T11:15:56+00:00"
+      "metadata_checked_at": "2027-01-02T14:40:47+00:00"
     },
     "1168724": {
       "title": "ZTZ-96B · 目白阿尔丹",
@@ -7484,7 +7531,7 @@
         "#t80bvm",
         "#bangdream"
       ],
-      "metadata_checked_at": "2027-01-01T11:15:52+00:00"
+      "metadata_checked_at": "2027-01-02T14:40:43+00:00"
     },
     "1179899": {
       "title": "Jean Bart · 三鹰朝 / 夜",
@@ -7698,43 +7745,20 @@
       "character_en": "Calstone Light O",
       "vehicle": "following aircraft",
       "title": "following aircraft · Calstone Light O",
-      "metadata_checked_at": "2027-01-02T07:16:50+00:00"
+      "metadata_checked_at": "2027-01-02T14:40:39+00:00"
     }
   },
   "health": {
     "status": "partial",
     "account_status": "partial",
-    "attempted": 26,
-    "core_success": 26,
+    "attempted": 3,
+    "core_success": 3,
     "failed_post_ids": [],
     "partial_post_ids": [
       "1202791",
-      "1199941",
-      "1193259",
-      "1192442",
-      "1191649",
-      "1184927",
-      "1182126",
-      "1179899",
-      "1177445",
-      "1172310",
-      "1170629",
-      "1168724",
-      "1166476",
-      "1165721",
-      "1165268",
-      "1165267",
-      "1164381",
-      "1163800",
-      "1163162",
-      "1162501",
-      "1161845",
-      "1160931",
-      "1159729",
-      "1157663",
-      "1147396",
-      "1146873"
+      "1179207",
+      "1168159"
     ],
-    "last_valid_post_at": "2027-01-02T07:18:20+00:00"
+    "last_valid_post_at": "2027-01-02T14:40:47+00:00"
   }
 }
